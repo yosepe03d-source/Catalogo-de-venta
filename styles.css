@@ -1531,3 +1531,43 @@ header nav{
         max-height: none;
     }
 }
+
+/* Texto superpuesto en la parte superior de la foto */
+.portada{
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    align-items: start;
+    gap: 0;
+    padding: 0;
+}
+
+.portada img, .portada-texto{
+    grid-column: 1;
+    grid-row: 1;
+}
+
+.portada img{
+    align-self: center;
+    width: 100%;
+    height: auto;
+    object-fit: contain;
+}
+
+.portada-texto{
+    position: relative;
+    z-index: 2;
+    align-self: start;
+    justify-self: center;
+    margin: clamp(12px, 2vw, 28px) 0 0;
+    background: transparent;
+    pointer-events: none;
+}
+
+.portada-texto h2, .portada-texto p{
+    color: var(--color-fondo);
+    text-shadow: 0 2px 4px #203d43, 0 2px 12px #203d43;
+}
+
+.portada-texto .btn{
+    pointer-events: auto;
+}
