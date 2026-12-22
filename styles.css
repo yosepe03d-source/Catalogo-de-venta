@@ -1585,3 +1585,99 @@ header nav{
         max-height: none;
     }
 }
+/* Detalles de las obras */
+.con-visor > .ficha-obra{
+    display: none;
+}
+
+.ver-obra{
+    margin: 12px auto 0;
+}
+
+.visor-obra{
+    width: min(960px, calc(100% - 28px));
+    max-width: none;
+    max-height: 90vh;
+    max-height: 90dvh;
+    margin: auto;
+    padding: 24px;
+    border: 0;
+    border-radius: 22px;
+    background: var(--color-panel);
+    color: var(--color-titulo);
+    overflow: auto;
+}
+
+.visor-obra::backdrop{
+    background: rgba(20, 43, 48, .72);
+}
+
+.cerrar-visor{
+    display: block;
+    margin: 0 0 12px auto;
+    width: 40px;
+    height: 40px;
+    border: 0;
+    border-radius: 50%;
+    background: var(--color-boton);
+    color: white;
+    font-size: 26px;
+    cursor: pointer;
+    line-height: 1;
+}
+
+.visor-contenido{
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, .85fr);
+    gap: 24px;
+    align-items: center;
+}
+
+.visor-foto{
+    width: 100%;
+    max-height: 65vh;
+    object-fit: contain;
+    border-radius: 12px;
+}
+
+.visor-detalle h2{
+    font-size: clamp(24px, 3vw, 38px);
+    line-height: 1.15;
+}
+
+.visor-ficha .ficha-obra{
+    text-align: left;
+    margin: 12px 0 0;
+}
+
+@media(min-width:901px){
+    .obra.con-visor .ver-obra{
+        grid-column: 2;
+        grid-row: 2;
+        justify-self: start;
+        align-self: start;
+        margin: 10px 0 0;
+    }
+}
+
+@media(max-width:760px){
+    .visor-obra{
+        padding: 16px;
+    }
+
+    .visor-contenido{
+        grid-template-columns: 1fr;
+        gap: 14px;
+    }
+
+    .visor-foto{
+        max-height: 52vh;
+    }
+}
+
+@media(max-width:900px){
+    .obra.con-visor .ver-obra{
+        display: flex;
+        margin: 12px auto 0;
+    }
+}
