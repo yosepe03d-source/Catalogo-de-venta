@@ -1,118 +1,61 @@
 <!DOCTYPE html>
 <html lang="es">
-
 <head>
-
-    <meta charset="UTF-8">
-
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-    <title>
-        Aves | Catálogo de Artes
-    </title>
-
-    <!-- CSS -->
-    <link rel="stylesheet" href="styles.css?v=ingreso16">
-
-    <!-- ICONOS -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f3eb">
+  <title>Aves | Alicia creando maravillas</title>
+  <link rel="stylesheet" href="styles.css?v=2">
+  <script src="script.js?v=2" defer></script>
 </head>
-
 <body>
-
-    <!-- HEADER -->
-    <header>
-
-        <!-- LOGO -->
-        <div class="logo-container">
-
-            <img src="img/Logo-nitido.jpeg" alt="Logo" class="logo-img">
-
-            <h1>
-                Alicia creando maravillas
-            </h1>
-
-        </div>
-
-        <!-- MENU -->
-        <nav>
-
-            <a href="index.html">
-                Inicio
-            </a>
-
-            <a href="index.html#categorias">
-                Categorías
-            </a>
-
-            <a href="index.html#contacto">
-                Contacto
-            </a>
-
-        </nav>
-
-    </header>
-
-    <!-- OBRAS DE AVES -->
-    <main class="pagina-categoria">
-
-        <div class="categoria-cabecera">
-
-            <p class="categoria-etiqueta">
-                Categoría
-            </p>
-
-            <h2>
-                Aves
-            </h2>
-
-            <p>
-                Colibríes y aves en composiciones
-                llenas de movimiento y color.
-            </p>
-
-            <a href="index.html#categorias" class="btn">
-                Volver a categorías
-            </a>
-
-        </div>
-
-        <div class="obras">
-
-            <article class="obra">
-
-                <img src="img/cuadradas/Colibries.jpg" alt="Colibríes">
-
-                <h3>
-                    Colibríes
-                </h3>
-
-            </article>
-
-            <article class="obra">
-
-                <img src="img/cuadradas/Ave amarilla y negra.jpg" alt="Ave amarilla y negra">
-
-                <h3>
-                    Ave Amarilla y Negra
-                </h3>
-
-            </article>
-
-        </div>
-
-    </main>
-
-    <!-- FOOTER -->
-    <footer>
-
-        <p>
-            © 2026 Alicia creando maravillas
-        </p>
-
-    </footer>
-
+<a class="saltar" href="#contenido">Saltar al contenido</a>
+<header class="cabecera">
+  <div class="barra">
+    <a class="marca" href="index.html">
+      <img src="img/Logo-nitido.jpeg" alt="" width="52" height="52">
+      <span>Alicia creando maravillas</span>
+    </a>
+    <nav aria-label="Navegación principal">
+      <a href="index.html">Inicio</a>
+      <a href="index.html#categorias">Categorías</a>
+      <a href="index.html#contacto">Contacto</a>
+    </nav>
+  </div>
+</header>
+<main id="contenido" class="pagina-categoria envoltura seccion">
+  <div class="categoria-cabecera">
+    <a class="volver" href="index.html#categorias">← Todas las categorías</a>
+    <p class="ceja">Colección · 2 obras</p>
+    <h1>Aves</h1>
+    <p>Colibríes y aves en composiciones llenas de movimiento y color.</p>
+  </div>
+  <div class="obras">
+    <article class="obra">
+      <a class="obra-enlace" href="img A/Colibries.jpg">
+        <img src="img/cuadradas/Colibries.jpg" alt="" loading="lazy" width="600" height="600">
+        <div class="obra-info"><h2>Colibríes</h2><span>Ver obra ↗</span></div>
+      </a>
+    </article>
+    <article class="obra">
+      <a class="obra-enlace" href="img A/Ave amarilla y negra.jpg">
+        <img src="img/cuadradas/Ave amarilla y negra.jpg" alt="" loading="lazy" width="600" height="600">
+        <div class="obra-info"><h2>Ave amarilla y negra</h2><span>Ver obra ↗</span></div>
+      </a>
+    </article>
+  </div>
+</main>
+<dialog class="visor" aria-label="Vista de la obra">
+  <div class="visor-interior">
+    <button type="button" class="cerrar" aria-label="Cerrar vista">×</button>
+    <img class="visor-imagen" alt="">
+    <div class="visor-controles">
+      <button type="button" class="visor-anterior" aria-label="Obra anterior">←</button>
+      <h2 class="visor-titulo"></h2>
+      <button type="button" class="visor-siguiente" aria-label="Obra siguiente">→</button>
+    </div>
+  </div>
+</dialog>
+<footer class="pie"><p>© 2026 Alicia creando maravillas</p></footer>
 </body>
-
 </html>

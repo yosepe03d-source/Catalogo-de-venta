@@ -1,138 +1,73 @@
 <!DOCTYPE html>
 <html lang="es">
-
 <head>
-
-    <meta charset="UTF-8">
-
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-    <title>
-        Jardines | Catálogo de Artes
-    </title>
-
-    <!-- CSS -->
-    <link rel="stylesheet" href="styles.css?v=ingreso16">
-
-    <!-- ICONOS -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f3eb">
+  <title>Jardines | Alicia creando maravillas</title>
+  <link rel="stylesheet" href="styles.css?v=2">
+  <script src="script.js?v=2" defer></script>
 </head>
-
 <body>
-
-    <!-- HEADER -->
-    <header>
-
-        <!-- LOGO -->
-        <div class="logo-container">
-
-            <img src="img/Logo-nitido.jpeg" alt="Logo" class="logo-img">
-
-            <h1>
-                Alicia creando maravillas
-            </h1>
-
-        </div>
-
-        <!-- MENU -->
-        <nav>
-
-            <a href="index.html">
-                Inicio
-            </a>
-
-            <a href="index.html#categorias">
-                Categorías
-            </a>
-
-            <a href="index.html#contacto">
-                Contacto
-            </a>
-
-        </nav>
-
-    </header>
-
-    <!-- OBRAS DE JARDINES -->
-    <main class="pagina-categoria">
-
-        <div class="categoria-cabecera">
-
-            <p class="categoria-etiqueta">
-                Categoría
-            </p>
-
-            <h2>
-                Jardines
-            </h2>
-
-            <p>
-                Casas, flores, caminos y jardines
-                para mirar con calma.
-            </p>
-
-            <a href="index.html#categorias" class="btn">
-                Volver a categorías
-            </a>
-
-        </div>
-
-        <div class="obras">
-
-            <article class="obra">
-
-                <img src="img/cuadradas/Jardin con puente.jpg" alt="Jardín con puente">
-
-                <h3>
-                    Jardín con Puente
-                </h3>
-
-            </article>
-
-            <article class="obra">
-
-                <img src="img/cuadradas/Jardin con colibri.jpg" alt="Jardín con colibrí">
-
-                <h3>
-                    Jardín con Colibrí
-                </h3>
-
-            </article>
-
-            <article class="obra">
-
-                <img src="img/cuadradas/Casa de campo.jpg" alt="Casa de campo">
-
-                <h3>
-                    Casa de Campo
-                </h3>
-
-            </article>
-
-            <article class="obra">
-
-                <img src="img/cuadradas/Casa en bastidor.jpg" alt="Casa en bastidor">
-
-                <h3>
-                    Casa en Bastidor
-                </h3>
-
-            </article>
-
-        </div>
-
-    </main>
-
-    <!-- FOOTER -->
-    <footer>
-
-        <p>
-            © 2026 Alicia creando maravillas
-        </p>
-
-    </footer>
-
+<a class="saltar" href="#contenido">Saltar al contenido</a>
+<header class="cabecera">
+  <div class="barra">
+    <a class="marca" href="index.html">
+      <img src="img/Logo-nitido.jpeg" alt="" width="52" height="52">
+      <span>Alicia creando maravillas</span>
+    </a>
+    <nav aria-label="Navegación principal">
+      <a href="index.html">Inicio</a>
+      <a href="index.html#categorias">Categorías</a>
+      <a href="index.html#contacto">Contacto</a>
+    </nav>
+  </div>
+</header>
+<main id="contenido" class="pagina-categoria envoltura seccion">
+  <div class="categoria-cabecera">
+    <a class="volver" href="index.html#categorias">← Todas las categorías</a>
+    <p class="ceja">Colección · 4 obras</p>
+    <h1>Jardines</h1>
+    <p>Casas, flores y caminos para mirar con calma.</p>
+  </div>
+  <div class="obras">
+    <article class="obra">
+      <a class="obra-enlace" href="img A/Jardin con puente.jpg">
+        <img src="img/cuadradas/Jardin con puente.jpg" alt="" loading="lazy" width="600" height="600">
+        <div class="obra-info"><h2>Jardín con puente</h2><span>Ver obra ↗</span></div>
+      </a>
+    </article>
+    <article class="obra">
+      <a class="obra-enlace" href="img A/Jardin con colibri.jpg">
+        <img src="img/cuadradas/Jardin con colibri.jpg" alt="" loading="lazy" width="600" height="600">
+        <div class="obra-info"><h2>Jardín con colibrí</h2><span>Ver obra ↗</span></div>
+      </a>
+    </article>
+    <article class="obra">
+      <a class="obra-enlace" href="img A/Casa de campo.jpg">
+        <img src="img/cuadradas/Casa de campo.jpg" alt="" loading="lazy" width="600" height="600">
+        <div class="obra-info"><h2>Casa de campo</h2><span>Ver obra ↗</span></div>
+      </a>
+    </article>
+    <article class="obra">
+      <a class="obra-enlace" href="img A/Casa en bastidor.jpg">
+        <img src="img/cuadradas/Casa en bastidor.jpg" alt="" loading="lazy" width="600" height="600">
+        <div class="obra-info"><h2>Casa en bastidor</h2><span>Ver obra ↗</span></div>
+      </a>
+    </article>
+  </div>
+</main>
+<dialog class="visor" aria-label="Vista de la obra">
+  <div class="visor-interior">
+    <button type="button" class="cerrar" aria-label="Cerrar vista">×</button>
+    <img class="visor-imagen" alt="">
+    <div class="visor-controles">
+      <button type="button" class="visor-anterior" aria-label="Obra anterior">←</button>
+      <h2 class="visor-titulo"></h2>
+      <button type="button" class="visor-siguiente" aria-label="Obra siguiente">→</button>
+    </div>
+  </div>
+</dialog>
+<footer class="pie"><p>© 2026 Alicia creando maravillas</p></footer>
 </body>
-
 </html>
