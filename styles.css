@@ -1681,3 +1681,29 @@ header nav{
         margin: 12px auto 0;
     }
 }
+
+/* Historia de portada */
+.historia{
+    margin-top: 14px;
+}
+
+.historia summary{
+    list-style: none;
+}
+
+.historia summary::-webkit-details-marker{
+    display: none;
+}
+
+.historia .cerrar-historia, .historia[open] .leer-historia{
+    display: none;
+}
+
+.historia[open] .cerrar-historia{
+    display: inline;
+}
+
+.historia p{
+    margin: 14px auto 0;
+    max-width: 58ch;
+}
