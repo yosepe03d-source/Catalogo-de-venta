@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>
+        Catálogo de Artes
+    </title>
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="styles.css?v=ingreso16">
+
+    <!-- ICONOS -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+</head>
+
+<body>
+
+    <!-- HEADER -->
+    <header>
+
+        <!-- LOGO -->
+        <div class="logo-container">
+
+            <img src="img/Logo-nitido.jpeg" alt="Logo" class="logo-img">
+
+            <h1>
+                Alicia creando maravillas
+            </h1>
+
+        </div>
+
+        <!-- MENU -->
+        <nav>
+
+            <a href="#inicio">
+                Inicio
+            </a>
+
+            <a href="#categorias">
+                Categorías
+            </a>
+
+            <a href="#contacto">
+                Contacto
+            </a>
+
+        </nav>
+
+    </header>
+
+    <!-- PORTADA: IMAGEN CON TEXTO ENCIMA -->
+    <section id="inicio" class="portada">
+
+        <img src="img A/Jardin con puente.jpg" alt="Jardín con puente">
+
+        <div class="portada-texto">
+
+            <h2>
+                Catálogo de Artes
+            </h2>
+
+            <p>
+                Jardín con puente: bordado de una casa entre árboles,
+                un puente sobre el agua y flores de muchos colores.
+            </p>
+
+            <a href="#categorias" class="btn">
+                Ver Categorías
+            </a>
+
+        </div>
+
+    </section>
+
+    <!-- CATALOGO DE CATEGORIAS -->
+    <section id="categorias" class="catalogo-zona">
+
+        <div class="catalogo-fijo">
+
+        <div class="escenario" id="escenario">
+
+            <!-- CATEGORIA PAISAJES -->
+            <article class="diapositiva activa" data-slide="paisajes">
+
+                <div class="categoria-panel">
+
+                    <div class="categoria-imagen">
+
+                        <img src="img/cuadradas/Paisaje con iglesia.jpg" alt="Paisajes">
+
+                    </div>
+
+                    <div class="categoria-texto">
+
+                        <p class="categoria-etiqueta">
+                            Categoría
+                        </p>
+
+                        <h2>
+                            Paisajes
+                        </h2>
+
+                        <p>
+                            Iglesias, ríos, árboles y vistas
+                            bordadas con color y detalle.
+                        </p>
+
+                        <a href="paisajes.html" class="btn">
+                            Ingresar
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </article>
+
+            <!-- CATEGORIA AVES -->
+            <article class="diapositiva" data-slide="aves">
+
+                <div class="categoria-panel">
+
+                    <div class="categoria-imagen">
+
+                        <img src="img/cuadradas/Colibries.jpg" alt="Aves">
+
+                    </div>
+
+                    <div class="categoria-texto">
+
+                        <p class="categoria-etiqueta">
+                            Categoría
+                        </p>
+
+                        <h2>
+                            Aves
+                        </h2>
+
+                        <p>
+                            Colibríes y aves en composiciones
+                            llenas de movimiento y color.
+                        </p>
+
+                        <a href="aves.html" class="btn">
+                            Ingresar
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </article>
+
+            <!-- CATEGORIA JARDINES -->
+            <article class="diapositiva" data-slide="jardines">
+
+                <div class="categoria-panel">
+
+                    <div class="categoria-imagen">
+
+                        <img src="img/cuadradas/Casa de campo.jpg" alt="Jardines">
+
+                    </div>
+
+                    <div class="categoria-texto">
+
+                        <p class="categoria-etiqueta">
+                            Categoría
+                        </p>
+
+                        <h2>
+                            Jardines
+                        </h2>
+
+                        <p>
+                            Casas, flores, caminos y jardines
+                            para mirar con calma.
+                        </p>
+
+                        <a href="jardines.html" class="btn">
+                            Ingresar
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </article>
+
+            <!-- CATEGORIA ESCENAS -->
+            <article class="diapositiva" data-slide="escenas">
+
+                <div class="categoria-panel">
+
+                    <div class="categoria-imagen">
+
+                        <img src="img/cuadradas/La ultima cena.jpg" alt="Escenas">
+
+                    </div>
+
+                    <div class="categoria-texto">
+
+                        <p class="categoria-etiqueta">
+                            Categoría
+                        </p>
+
+                        <h2>
+                            Escenas
+                        </h2>
+
+                        <p>
+                            Figuras, encuentros y momentos
+                            narrados con hilo y textura.
+                        </p>
+
+                        <a href="escenas.html" class="btn">
+                            Ingresar
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </article>
+
+        </div>
+
+        <!-- CONTROLES PARA PASAR DE CATEGORIA -->
+        <div class="controles">
+
+            <button type="button" class="btn-control" id="btn-anterior" aria-label="Anterior">
+                <i class="fa-solid fa-chevron-left"></i>
+            </button>
+
+            <div class="puntos" id="puntos"></div>
+
+            <button type="button" class="btn-control" id="btn-siguiente" aria-label="Siguiente">
+                <i class="fa-solid fa-chevron-right"></i>
+            </button>
+
+        </div>
+
+        </div>
+
+    </section>
+
+    <!-- CONTACTO -->
+    <section id="contacto" class="contacto">
+
+        <div class="contacto-panel">
+
+            <h2>
+                Contáctanos
+            </h2>
+
+            <form onsubmit="enviarMensaje(event)">
+
+                <input type="text" placeholder="Nombre" required>
+
+                <input type="email" placeholder="Correo" required>
+
+                <textarea placeholder="Mensaje" rows="4" required></textarea>
+
+                <button type="submit" class="btn">
+                    Enviar
+                </button>
+
+            </form>
+
+        </div>
+
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+
+        <p>
+            © 2026 Alicia creando maravillas
+        </p>
+
+    </footer>
+
+    <!-- JS -->
+    <script src="script.js?v=ingreso16"></script>
+
+</body>
+
+</html>
