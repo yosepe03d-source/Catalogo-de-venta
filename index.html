@@ -1,99 +1,293 @@
 <!DOCTYPE html>
 <html lang="es">
+
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#f7f3eb">
-  <title>Alicia creando maravillas | Catálogo de artes</title>
-  <link rel="stylesheet" href="styles.css?v=2">
-  <script src="script.js?v=2" defer></script>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>
+        Catálogo de Artes
+    </title>
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="styles.css?v=ingreso16">
+
+    <!-- ICONOS -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
 </head>
+
 <body>
-<a class="saltar" href="#contenido">Saltar al contenido</a>
-<header class="cabecera">
-  <div class="barra">
-    <a class="marca" href="index.html">
-      <img src="img/Logo-nitido.jpeg" alt="" width="52" height="52">
-      <span>Alicia creando maravillas</span>
-    </a>
-    <nav aria-label="Navegación principal">
-      <a href="#inicio">Inicio</a>
-      <a href="#categorias">Categorías</a>
-      <a href="#contacto">Contacto</a>
-    </nav>
-  </div>
-</header>
-<main id="contenido">
-  <section class="portada envoltura" id="inicio">
-    <div class="portada-texto">
-      <p class="ceja">Colección artesanal</p>
-      <h1>Catálogo de artes</h1>
-      <p>Descubre una colección de bordados donde el color, la textura y las pequeñas escenas cobran vida.</p>
-      <a class="boton" href="#categorias">Explorar categorías <span aria-hidden="true">↓</span></a>
-    </div>
-    <figure class="portada-arte">
-      <img src="img A/Jardin con puente.jpg" alt="Bordado Jardín con puente" fetchpriority="high">
-      <figcaption>Jardín con puente</figcaption>
-    </figure>
-  </section>
-  <section class="categorias seccion envoltura" id="categorias">
-    <p class="ceja">La colección</p>
-    <h2>Explora por categoría</h2>
-    <div class="categorias-grid">
-      <a class="categoria" href="paisajes.html">
-        <img src="img/cuadradas/Paisaje con iglesia.jpg" alt="" loading="lazy" width="600" height="600">
-        <div class="categoria-info">
-          <h3>Paisajes</h3>
-          <p>4 obras</p>
-          <span class="flecha" aria-hidden="true">↗</span>
+
+    <!-- HEADER -->
+    <header>
+
+        <!-- LOGO -->
+        <div class="logo-container">
+
+            <img src="img/Logo-nitido.jpeg" alt="Logo" class="logo-img">
+
+            <h1>
+                Alicia creando maravillas
+            </h1>
+
         </div>
-      </a>
-      <a class="categoria" href="aves.html">
-        <img src="img/cuadradas/Colibries.jpg" alt="" loading="lazy" width="600" height="600">
-        <div class="categoria-info">
-          <h3>Aves</h3>
-          <p>2 obras</p>
-          <span class="flecha" aria-hidden="true">↗</span>
+
+        <!-- MENU -->
+        <nav>
+
+            <a href="#inicio">
+                Inicio
+            </a>
+
+            <a href="#categorias">
+                Categorías
+            </a>
+
+            <a href="#contacto">
+                Contacto
+            </a>
+
+        </nav>
+
+    </header>
+
+    <!-- PORTADA: IMAGEN CON TEXTO ENCIMA -->
+    <section id="inicio" class="portada">
+
+        <img src="Fondo/Fondo.jpeg" alt="Alicia junto a sus artesanías">
+
+        <div class="portada-texto">
+
+            <h2>
+                Catálogo de Artes
+            </h2>
+
+            <p>
+                Artesanías y bordados de Alicia, una colección llena de color y detalles.
+            </p>
+
+            <a href="#categorias" class="btn">
+                Ver Categorías
+            </a>
+
         </div>
-      </a>
-      <a class="categoria" href="jardines.html">
-        <img src="img/cuadradas/Jardin con puente.jpg" alt="" loading="lazy" width="600" height="600">
-        <div class="categoria-info">
-          <h3>Jardines</h3>
-          <p>4 obras</p>
-          <span class="flecha" aria-hidden="true">↗</span>
+
+    </section>
+
+    <!-- CATALOGO DE CATEGORIAS -->
+    <section id="categorias" class="catalogo-zona">
+
+        <div class="catalogo-fijo">
+
+        <div class="escenario" id="escenario">
+
+            <!-- CATEGORIA PAISAJES -->
+            <article class="diapositiva activa" data-slide="paisajes">
+
+                <div class="categoria-panel">
+
+                    <div class="categoria-imagen">
+
+                        <img src="img/cuadradas/Paisaje con iglesia.jpg" alt="Paisajes">
+
+                    </div>
+
+                    <div class="categoria-texto">
+
+                        <p class="categoria-etiqueta">
+                            Categoría
+                        </p>
+
+                        <h2>
+                            Paisajes
+                        </h2>
+
+                        <p>
+                            Iglesias, ríos, árboles y vistas
+                            bordadas con color y detalle.
+                        </p>
+
+                        <a href="paisajes.html" class="btn">
+                            Ingresar
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </article>
+
+            <!-- CATEGORIA AVES -->
+            <article class="diapositiva" data-slide="aves">
+
+                <div class="categoria-panel">
+
+                    <div class="categoria-imagen">
+
+                        <img src="img/cuadradas/Colibries.jpg" alt="Aves">
+
+                    </div>
+
+                    <div class="categoria-texto">
+
+                        <p class="categoria-etiqueta">
+                            Categoría
+                        </p>
+
+                        <h2>
+                            Aves
+                        </h2>
+
+                        <p>
+                            Colibríes y aves en composiciones
+                            llenas de movimiento y color.
+                        </p>
+
+                        <a href="aves.html" class="btn">
+                            Ingresar
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </article>
+
+            <!-- CATEGORIA JARDINES -->
+            <article class="diapositiva" data-slide="jardines">
+
+                <div class="categoria-panel">
+
+                    <div class="categoria-imagen">
+
+                        <img src="img/cuadradas/Casa de campo.jpg" alt="Jardines">
+
+                    </div>
+
+                    <div class="categoria-texto">
+
+                        <p class="categoria-etiqueta">
+                            Categoría
+                        </p>
+
+                        <h2>
+                            Jardines
+                        </h2>
+
+                        <p>
+                            Casas, flores, caminos y jardines
+                            para mirar con calma.
+                        </p>
+
+                        <a href="jardines.html" class="btn">
+                            Ingresar
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </article>
+
+            <!-- CATEGORIA ESCENAS -->
+            <article class="diapositiva" data-slide="escenas">
+
+                <div class="categoria-panel">
+
+                    <div class="categoria-imagen">
+
+                        <img src="img/cuadradas/La ultima cena.jpg" alt="Escenas">
+
+                    </div>
+
+                    <div class="categoria-texto">
+
+                        <p class="categoria-etiqueta">
+                            Categoría
+                        </p>
+
+                        <h2>
+                            Escenas
+                        </h2>
+
+                        <p>
+                            Figuras, encuentros y momentos
+                            narrados con hilo y textura.
+                        </p>
+
+                        <a href="escenas.html" class="btn">
+                            Ingresar
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </article>
+
         </div>
-      </a>
-      <a class="categoria" href="escenas.html">
-        <img src="img/cuadradas/La ultima cena.jpg" alt="" loading="lazy" width="600" height="600">
-        <div class="categoria-info">
-          <h3>Escenas</h3>
-          <p>2 obras</p>
-          <span class="flecha" aria-hidden="true">↗</span>
+
+        <!-- CONTROLES PARA PASAR DE CATEGORIA -->
+        <div class="controles">
+
+            <button type="button" class="btn-control" id="btn-anterior" aria-label="Anterior">
+                <i class="fa-solid fa-chevron-left"></i>
+            </button>
+
+            <div class="puntos" id="puntos"></div>
+
+            <button type="button" class="btn-control" id="btn-siguiente" aria-label="Siguiente">
+                <i class="fa-solid fa-chevron-right"></i>
+            </button>
+
         </div>
-      </a>
-    </div>
-  </section>
-  <section class="contacto seccion" id="contacto">
-    <div class="envoltura contacto-grid">
-      <div>
-        <p class="ceja">Consultas</p>
-        <h2>Contacto</h2>
-        <p>Prepara una consulta sobre las obras desde tu aplicación de correo.</p>
-      </div>
-      <form id="form-contacto">
-        <label for="nombre">Nombre</label>
-        <input id="nombre" name="nombre" autocomplete="name" required>
-        <label for="correo">Correo</label>
-        <input id="correo" name="correo" type="email" autocomplete="email" required>
-        <label for="mensaje">Mensaje</label>
-        <textarea id="mensaje" name="mensaje" rows="4" required></textarea>
-        <button class="boton" type="submit">Preparar correo</button>
-        <p id="estado-contacto" class="ayuda" role="status">Se abrirá tu aplicación de correo para revisar y enviar el mensaje.</p>
-      </form>
-    </div>
-  </section>
-</main>
-<footer class="pie"><p>© 2026 Alicia creando maravillas</p></footer>
+
+        </div>
+
+    </section>
+
+    <!-- CONTACTO -->
+    <section id="contacto" class="contacto">
+
+        <div class="contacto-panel">
+
+            <h2>
+                Contáctanos
+            </h2>
+
+            <form onsubmit="enviarMensaje(event)">
+
+                <input type="text" placeholder="Nombre" required>
+
+                <input type="email" placeholder="Correo" required>
+
+                <textarea placeholder="Mensaje" rows="4" required></textarea>
+
+                <button type="submit" class="btn">
+                    Enviar
+                </button>
+
+            </form>
+
+        </div>
+
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+
+        <p>
+            © 2026 Alicia creando maravillas
+        </p>
+
+    </footer>
+
+    <!-- JS -->
+    <script src="script.js?v=ingreso16"></script>
+
 </body>
+
 </html>

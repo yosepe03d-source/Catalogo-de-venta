@@ -1,61 +1,381 @@
-/* Escribe aquí el correo de Alicia para dirigir las consultas. */
-const correoContacto = "";
+/* DIAPOSITIVAS DE CATEGORIAS */
+let diapositivas =
+document.querySelectorAll(".diapositiva");
 
-const visor = document.querySelector(".visor");
-if (visor && typeof visor.showModal === "function") {
-  const enlaces = [...document.querySelectorAll(".obra-enlace")];
-  const imagen = visor.querySelector(".visor-imagen");
-  const titulo = visor.querySelector(".visor-titulo");
-  let actual = 0;
+let zonaCatalogo =
+document.getElementById("categorias");
 
-  function mostrarObra(indice) {
-    actual = (indice + enlaces.length) % enlaces.length;
-    const nombre = enlaces[actual].querySelector("h2").textContent;
-    imagen.src = enlaces[actual].href;
-    imagen.alt = nombre;
-    titulo.textContent = nombre;
-  }
+let indiceActual = 0;
 
-  enlaces.forEach((enlace, indice) => {
-    enlace.addEventListener("click", (evento) => {
-      if (evento.ctrlKey || evento.metaKey || evento.shiftKey || evento.altKey) return;
-      evento.preventDefault();
-      mostrarObra(indice);
-      visor.showModal();
+let inicioToqueX = 0;
+
+let inicioToqueY = 0;
+
+let esperandoScroll = false;
+
+let scrollProgramado = false;
+
+let tiempoScrollProgramado = 0;
+
+/* ALTURA DEL CATALOGO SEGUN LAS CATEGORIAS */
+zonaCatalogo.style.setProperty("--pasos-catalogo", diapositivas.length);
+
+/* CREAR PUNTOS */
+let contenedorPuntos =
+document.getElementById("puntos");
+
+diapositivas.forEach((diapositiva, indice)=>{
+
+    let punto =
+    document.createElement("button");
+
+    punto.type = "button";
+
+    punto.className = "punto";
+
+    punto.setAttribute("aria-label", "Ir a la categoria " + (indice + 1));
+
+    punto.addEventListener("click",()=>{
+
+        irACategoria(indice);
+
     });
-  });
 
-  visor.querySelector(".cerrar").addEventListener("click", () => visor.close());
-  visor.querySelector(".visor-anterior").addEventListener("click", () => mostrarObra(actual - 1));
-  visor.querySelector(".visor-siguiente").addEventListener("click", () => mostrarObra(actual + 1));
-  visor.addEventListener("click", (evento) => {
-    if (evento.target === visor) visor.close();
-  });
-  visor.addEventListener("keydown", (evento) => {
-    if (evento.key === "ArrowLeft" || evento.key === "ArrowRight") {
-      evento.preventDefault();
-      mostrarObra(actual + (evento.key === "ArrowRight" ? 1 : -1));
+    contenedorPuntos.appendChild(punto);
+
+});
+
+/* MARCAR PUNTOS */
+function actualizarIndicadores(){
+
+    let puntos =
+    document.querySelectorAll(".punto");
+
+    puntos.forEach((punto, indice)=>{
+
+        punto.classList.toggle("activo", indice === indiceActual);
+
+    });
+
+}
+
+/* MOSTRAR UNA CATEGORIA CON ANIMACION */
+function mostrarDiapositiva(nuevoIndice){
+
+    if(nuevoIndice === indiceActual){
+
+        return;
+
     }
-  });
+
+    if(nuevoIndice < 0 || nuevoIndice >= diapositivas.length){
+
+        return;
+
+    }
+
+    let actual =
+    diapositivas[indiceActual];
+
+    let siguiente =
+    diapositivas[nuevoIndice];
+
+    diapositivas.forEach((diapositiva)=>{
+
+        diapositiva.classList.remove("saliendo");
+
+    });
+
+    actual.classList.remove("activa");
+
+    actual.classList.add("saliendo");
+
+    siguiente.classList.add("activa");
+
+    indiceActual = nuevoIndice;
+
+    actualizarIndicadores();
+
+    window.setTimeout(()=>{
+
+        actual.classList.remove("saliendo");
+
+    }, 560);
+
 }
 
-const formulario = document.querySelector("#form-contacto");
-if (formulario) {
-  const estado = document.querySelector("#estado-contacto");
-  if (!correoContacto) {
-    estado.textContent = "Se abrirá tu correo. Añade la dirección de Alicia como destinataria antes de enviar.";
-  }
-  formulario.addEventListener("submit", (evento) => {
-    evento.preventDefault();
-    const datos = new FormData(formulario);
-    const asunto = "Consulta sobre el catálogo de artes";
-    const cuerpo = "Nombre: " + datos.get("nombre") + "\nCorreo: " + datos.get("correo") +
-      "\n\n" + datos.get("mensaje");
-    const destino = correoContacto ? encodeURIComponent(correoContacto).replace(/%40/g, "@") : "";
-    window.location.href = "mailto:" + destino + "?subject=" + encodeURIComponent(asunto) +
-      "&body=" + encodeURIComponent(cuerpo);
-    estado.textContent = correoContacto
-      ? "Revisa el borrador en tu aplicación de correo y envíalo desde allí."
-      : "Revisa el borrador y añade la dirección de Alicia antes de enviarlo.";
-  });
+/* RECORRIDO DEL SCROLL DENTRO DEL CATALOGO FIJO */
+function recorridoCatalogo(){
+
+    return Math.max(zonaCatalogo.offsetHeight - window.innerHeight, 1);
+
 }
+
+/* CATEGORIA SEGUN LO QUE SE HA BAJADO */
+function indicePorScroll(){
+
+    let caja =
+    zonaCatalogo.getBoundingClientRect();
+
+    let avance =
+    Math.min(Math.max(-caja.top, 0), recorridoCatalogo());
+
+    let progreso =
+    avance / recorridoCatalogo();
+
+    return Math.min(
+        diapositivas.length - 1,
+        Math.floor(progreso * diapositivas.length)
+    );
+
+}
+
+/* AL SALIR DEL CATALOGO, SE DESVANECE PARA DEJAR VER EL CONTACTO */
+function actualizarSalidaCatalogo(){
+
+    let fijo =
+    document.querySelector(".catalogo-fijo");
+
+    let top =
+    fijo.getBoundingClientRect().top;
+
+    if(top < 0){
+
+        fijo.style.opacity =
+        String(Math.max(0, 1 + top / 220));
+
+        fijo.style.pointerEvents =
+        top < -40 ? "none" : "auto";
+
+    }else{
+
+        fijo.style.opacity = "1";
+
+        fijo.style.pointerEvents = "auto";
+
+    }
+
+}
+
+function actualizarPorScroll(){
+
+    actualizarSalidaCatalogo();
+
+    if(scrollProgramado){
+
+        return;
+
+    }
+
+    mostrarDiapositiva(indicePorScroll());
+
+}
+
+/* LLEVAR EL SCROLL A UNA CATEGORIA */
+function scrollACategoria(indice){
+
+    let destino =
+    zonaCatalogo.offsetTop +
+    ((indice + 0.5) / diapositivas.length) * recorridoCatalogo();
+
+    scrollProgramado = true;
+
+    window.clearTimeout(tiempoScrollProgramado);
+
+    window.scrollTo({
+        top: destino,
+        behavior: "smooth"
+    });
+
+    tiempoScrollProgramado = window.setTimeout(()=>{
+
+        scrollProgramado = false;
+
+        actualizarPorScroll();
+
+    }, 800);
+
+}
+
+function irACategoria(nuevoIndice){
+
+    if(nuevoIndice < 0 || nuevoIndice >= diapositivas.length){
+
+        return;
+
+    }
+
+    mostrarDiapositiva(nuevoIndice);
+
+    scrollACategoria(nuevoIndice);
+
+}
+
+function siguienteDiapositiva(){
+
+    if(indiceActual < diapositivas.length - 1){
+
+        irACategoria(indiceActual + 1);
+
+    }
+
+}
+
+function anteriorDiapositiva(){
+
+    if(indiceActual > 0){
+
+        irACategoria(indiceActual - 1);
+
+    }
+
+}
+
+/* BOTONES */
+document.getElementById("btn-siguiente")
+.addEventListener("click", siguienteDiapositiva);
+
+document.getElementById("btn-anterior")
+.addEventListener("click", anteriorDiapositiva);
+
+/* EL CATALOGO FIJO ESTA EN PANTALLA */
+function catalogoVisible(){
+
+    let fijo =
+    document.querySelector(".catalogo-fijo");
+
+    let caja =
+    fijo.getBoundingClientRect();
+
+    return caja.top <= 4 &&
+           caja.bottom >= window.innerHeight - 4;
+
+}
+
+document.addEventListener("keydown",(evento)=>{
+
+    if(!catalogoVisible()){
+
+        return;
+
+    }
+
+    if(evento.key === "ArrowRight"){
+
+        siguienteDiapositiva();
+
+    }
+
+    if(evento.key === "ArrowLeft"){
+
+        anteriorDiapositiva();
+
+    }
+
+});
+
+/* DESLIZAR HORIZONTAL EN EL CATALOGO */
+let escenario =
+document.getElementById("escenario");
+
+escenario.addEventListener("touchstart",(evento)=>{
+
+    inicioToqueX = evento.changedTouches[0].clientX;
+
+    inicioToqueY = evento.changedTouches[0].clientY;
+
+},{ passive: true });
+
+escenario.addEventListener("touchend",(evento)=>{
+
+    let finX =
+    evento.changedTouches[0].clientX;
+
+    let finY =
+    evento.changedTouches[0].clientY;
+
+    let diferenciaX =
+    finX - inicioToqueX;
+
+    let diferenciaY =
+    finY - inicioToqueY;
+
+    if(Math.abs(diferenciaX) < 50){
+
+        return;
+
+    }
+
+    if(Math.abs(diferenciaX) > Math.abs(diferenciaY)){
+
+        if(diferenciaX < 0){
+
+            siguienteDiapositiva();
+
+        }else{
+
+            anteriorDiapositiva();
+
+        }
+
+    }
+
+},{ passive: true });
+
+/* AL BAJAR, EL CATALOGO SE QUEDA FIJO Y CAMBIA LA CATEGORIA */
+window.addEventListener("scroll",()=>{
+
+    if(esperandoScroll){
+
+        return;
+
+    }
+
+    esperandoScroll = true;
+
+    window.requestAnimationFrame(()=>{
+
+        actualizarPorScroll();
+
+        esperandoScroll = false;
+
+    });
+
+},{ passive: true });
+
+window.addEventListener("resize",()=>{
+
+    actualizarPorScroll();
+
+});
+
+window.addEventListener("scrollend",()=>{
+
+    if(!scrollProgramado){
+
+        return;
+
+    }
+
+    scrollProgramado = false;
+
+    window.clearTimeout(tiempoScrollProgramado);
+
+    actualizarPorScroll();
+
+});
+
+/* ENVIAR MENSAJE */
+function enviarMensaje(evento){
+
+    evento.preventDefault();
+
+    alert("Mensaje enviado. Gracias por escribirnos.");
+
+    evento.target.reset();
+
+}
+
+actualizarIndicadores();
+
+actualizarPorScroll();
