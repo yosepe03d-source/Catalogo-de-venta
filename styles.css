@@ -1329,3 +1329,12 @@ nav a::after{
         --alto-header: 130px;
     }
 }
+
+/* Mostrar el PNG completo */
+.logo-img{
+    border-radius: 0;
+    object-fit: contain;
+    border: 0;
+    background: transparent;
+    box-shadow: none;
+}
