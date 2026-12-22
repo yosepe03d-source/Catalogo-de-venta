@@ -1191,3 +1191,30 @@ nav{
         padding-top: calc(var(--alto-header) + 12px);
     }
 }
+
+/* Logo grande */
+.logo-img{
+    width: 200px;
+    height: 200px;
+    transform: translateY(20px);
+}
+
+@media(min-width:761px) and (max-width:1024px){
+    .logo-img{
+        width: 160px;
+        height: 160px;
+        transform: translateY(15px);
+    }
+}
+
+@media(max-width:760px){
+    :root{
+        --alto-header: 184px;
+    }
+
+    .logo-img{
+        width: 132px;
+        height: 132px;
+        transform: none;
+    }
+}
