@@ -2420,3 +2420,10 @@ header{
     background-color: var(--fondo-categoria, #deedf8);
     border-color: var(--borde-categoria, #bfd9e9);
 }
+
+.contacto-ayuda{
+    margin-top: 12px;
+    font-size: .9rem;
+    line-height: 1.5;
+    color: var(--color-texto);
+}

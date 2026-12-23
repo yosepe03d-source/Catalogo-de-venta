@@ -110,11 +110,21 @@ if (zonaCatalogo && categorias.length && puntos) {
     }, { passive: true });
 }
 
-/* ENVIAR MENSAJE */
+/* Consulta por WhatsApp */
 function enviarMensaje(evento) {
     evento.preventDefault();
-    alert("Mensaje enviado. Gracias por escribirnos.");
-    evento.target.reset();
+    const datos = new FormData(evento.currentTarget);
+    const telefono = "573115274785";
+    const mensaje = [
+        "Consulta sobre el catálogo de artes",
+        "Nombre: " + datos.get("nombre"),
+        "Teléfono: " + datos.get("telefono"),
+        "",
+        String(datos.get("mensaje") || "")
+    ].join("\n");
+    const estado = document.getElementById("estado-contacto");
+    if (estado) estado.textContent = "Revisa el mensaje en WhatsApp y pulsa Enviar para compartirlo.";
+    window.location.href = "https://wa.me/" + telefono + "?text=" + encodeURIComponent(mensaje);
 }
 
 /* Historia de portada */

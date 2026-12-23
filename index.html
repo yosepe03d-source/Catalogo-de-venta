@@ -12,7 +12,7 @@
     </title>
 
     <!-- CSS -->
-    <link rel="stylesheet" href="styles.css?v=visor54">
+    <link rel="stylesheet" href="styles.css?v=contacto55">
 
     <!-- ICONOS -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
@@ -252,19 +252,20 @@
                 Contáctanos
             </h2>
 
-            <form onsubmit="enviarMensaje(event)">
+            <form id="form-contacto" onsubmit="enviarMensaje(event)">
 
-                <input type="text" placeholder="Nombre" required>
+                <input type="text" name="nombre" placeholder="Nombre" aria-label="Nombre" autocomplete="name" required>
 
-                <input type="email" placeholder="Correo" required>
+                <input type="tel" name="telefono" placeholder="Teléfono" aria-label="Teléfono" autocomplete="tel" required>
 
-                <textarea placeholder="Mensaje" rows="4" required></textarea>
+                <textarea name="mensaje" placeholder="Mensaje" aria-label="Mensaje" rows="4" required></textarea>
 
                 <button type="submit" class="btn">
-                    Enviar
+                    Enviar por WhatsApp
                 </button>
 
             </form>
+            <p class="contacto-ayuda" role="status" id="estado-contacto">Se abrirá WhatsApp para revisar y enviar tu mensaje.</p>
 
         </div>
 
@@ -280,7 +281,7 @@
     </footer>
 
     <!-- JS -->
-    <script src="script.js?v=recorrido51"></script>
+    <script src="script.js?v=whatsapp56"></script>
 
 </body>
 
