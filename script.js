@@ -4,12 +4,32 @@ const diapositivas = [...document.querySelectorAll(".diapositiva")];
 const puntos = document.getElementById("puntos");
 let indiceActual = 0;
 
+let tiempoAnimacion;
+
 function mostrarCategoria(indice) {
     if (!diapositivas.length) return;
-    indiceActual = (indice + diapositivas.length) % diapositivas.length;
-    diapositivas.forEach((diapositiva, posicion) => {
-        diapositiva.classList.toggle("activa", posicion === indiceActual);
-    });
+    const destino = (indice + diapositivas.length) % diapositivas.length;
+
+    if (destino !== indiceActual) {
+        const anterior = diapositivas[indiceActual];
+        const siguiente = diapositivas[destino];
+        const direccion = indice > indiceActual ? 1 : -1;
+        window.clearTimeout(tiempoAnimacion);
+        diapositivas.forEach((diapositiva) => {
+            diapositiva.classList.remove("saliendo", "activa");
+            diapositiva.inert = true;
+        });
+        zonaCatalogo.style.setProperty("--entrada-x", (direccion * 36) + "px");
+        zonaCatalogo.style.setProperty("--salida-x", (-direccion * 36) + "px");
+        anterior.classList.add("saliendo");
+        siguiente.classList.add("activa");
+        siguiente.inert = false;
+        indiceActual = destino;
+        tiempoAnimacion = window.setTimeout(() => {
+            anterior.classList.remove("saliendo");
+        }, 360);
+    }
+
     if (puntos) {
         [...puntos.children].forEach((punto, posicion) => {
             punto.classList.toggle("activo", posicion === indiceActual);
