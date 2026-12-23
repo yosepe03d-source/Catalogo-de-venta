@@ -2144,3 +2144,9 @@ form input, form textarea{
     color: #294b50;
     background: transparent;
 }
+
+/* Tarjetas de categorias */
+.categoria-panel{
+    background-color: #deedf8;
+    border-color: #bfd9e9;
+}
