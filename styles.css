@@ -2427,3 +2427,30 @@ header{
     line-height: 1.5;
     color: var(--color-texto);
 }
+
+/* Acceso a Instagram junto a Inicio */
+.contacto-acciones{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+}
+
+.instagram-enlace{
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.instagram-enlace img{
+    display: block;
+    width: 54px;
+    height: 54px;
+    object-fit: contain;
+}
+
+.instagram-enlace:focus-visible{
+    outline: 3px solid var(--color-titulo);
+    outline-offset: 3px;
+    border-radius: 50%;
+}
