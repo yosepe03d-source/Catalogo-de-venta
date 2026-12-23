@@ -2345,3 +2345,54 @@ header{
     .diapositiva.activa{ animation: none; }
     .diapositiva.saliendo{ display: none; animation: none; }
 }
+
+/* Recorrido de categorias al bajar */
+.catalogo-zona.con-recorrido{
+    padding: 0;
+}
+
+.con-recorrido .catalogo-fijo{
+    position: sticky;
+    top: var(--alto-header);
+    padding: 16px 0;
+    z-index: 2;
+}
+
+.recorrido-catalogo{
+    height: calc((var(--total-categorias, 4) - 1) * clamp(120px, 38svh, 420px));
+    pointer-events: none;
+}
+
+.con-recorrido .categoria-imagen{
+    max-width: min(440px, calc(100svh - var(--alto-header) - 130px));
+}
+
+@media(max-width:760px){
+    .con-recorrido .categoria-imagen{
+        width: min(240px, 68vw, max(110px, calc(100svh - var(--alto-header) - 300px)));
+    }
+
+    .con-recorrido .categoria-panel{
+        gap: 12px;
+    }
+}
+
+@media(max-height:520px){
+    .con-recorrido .categoria-panel{
+        grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr);
+        gap: 14px;
+        padding: 12px;
+    }
+
+    .con-recorrido .categoria-imagen{
+        width: min(100%, 160px);
+    }
+
+    .con-recorrido .categoria-texto{
+        text-align: left;
+    }
+
+    .con-recorrido .categoria-texto .btn{
+        margin-top: 8px;
+    }
+}

@@ -32,23 +32,65 @@ if (zonaCatalogo && categorias.length && puntos) {
         });
     }
 
+    const fijo = zonaCatalogo.querySelector(".catalogo-fijo");
+    const recorrido = document.createElement("div");
+    recorrido.className = "recorrido-catalogo";
+    recorrido.setAttribute("aria-hidden", "true");
+    zonaCatalogo.appendChild(recorrido);
+    zonaCatalogo.style.setProperty("--total-categorias", categorias.length);
+    zonaCatalogo.classList.add("con-recorrido");
+    let pendiente = false;
+
+    function medidasCatalogo() {
+        const cabecera = document.querySelector("header").offsetHeight;
+        const inicio = window.scrollY + zonaCatalogo.getBoundingClientRect().top - cabecera;
+        const distancia = Math.max(1, zonaCatalogo.offsetHeight - fijo.offsetHeight);
+        return { inicio, distancia };
+    }
+
+    function irACategoria(indice) {
+        const destino = (indice + categorias.length) % categorias.length;
+        const { inicio, distancia } = medidasCatalogo();
+        const reducir = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        window.scrollTo({
+            top: inicio + distancia * destino / Math.max(1, categorias.length - 1),
+            behavior: reducir ? "auto" : "smooth"
+        });
+    }
+
+    function actualizarDesdeScroll() {
+        const { inicio, distancia } = medidasCatalogo();
+        const progreso = Math.max(0, Math.min(1, (window.scrollY - inicio) / distancia));
+        const indice = Math.round(progreso * (categorias.length - 1));
+        mostrarCategoria(indice);
+        pendiente = false;
+    }
+
+    window.addEventListener("scroll", () => {
+        if (!pendiente) {
+            pendiente = true;
+            window.requestAnimationFrame(actualizarDesdeScroll);
+        }
+    }, { passive: true });
+    window.addEventListener("resize", actualizarDesdeScroll);
+
     categorias.forEach((categoria, indice) => {
         categoria.inert = indice !== 0;
         const boton = document.createElement("button");
         boton.type = "button";
         boton.className = "punto";
         boton.setAttribute("aria-label", "Ir a " + categoria.dataset.slide);
-        boton.addEventListener("click", () => mostrarCategoria(indice));
+        boton.addEventListener("click", () => irACategoria(indice));
         puntos.appendChild(boton);
         botones.push(boton);
     });
-    mostrarCategoria(0);
-    document.getElementById("btn-siguiente").addEventListener("click", () => mostrarCategoria(actual + 1));
-    document.getElementById("btn-anterior").addEventListener("click", () => mostrarCategoria(actual - 1));
+    actualizarDesdeScroll();
+    document.getElementById("btn-siguiente").addEventListener("click", () => irACategoria(actual + 1));
+    document.getElementById("btn-anterior").addEventListener("click", () => irACategoria(actual - 1));
     zonaCatalogo.addEventListener("keydown", (evento) => {
         if (evento.key === "ArrowRight" || evento.key === "ArrowLeft") {
             evento.preventDefault();
-            mostrarCategoria(actual + (evento.key === "ArrowRight" ? 1 : -1));
+            irACategoria(actual + (evento.key === "ArrowRight" ? 1 : -1));
         }
     });
 
@@ -63,7 +105,7 @@ if (zonaCatalogo && categorias.length && puntos) {
         const dx = evento.changedTouches[0].clientX - inicioX;
         const dy = evento.changedTouches[0].clientY - inicioY;
         if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy)) {
-            mostrarCategoria(actual + (dx < 0 ? 1 : -1));
+            irACategoria(actual + (dx < 0 ? 1 : -1));
         }
     }, { passive: true });
 }
