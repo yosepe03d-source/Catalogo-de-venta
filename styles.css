@@ -1775,3 +1775,29 @@ a.categoria-imagen:hover img{
     display: block;
     margin: 10px auto 0;
 }
+
+.historia-ampliada{
+    display: inline;
+    margin: 0;
+}
+
+.historia-ampliada[hidden]{
+    display: none;
+}
+
+.historia-control{
+    display: inline;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: inherit;
+    font: inherit;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    cursor: pointer;
+}
+
+.historia-control:focus-visible{
+    outline: 2px solid var(--color-boton);
+    outline-offset: 3px;
+}

@@ -379,3 +379,15 @@ function enviarMensaje(evento){
 actualizarIndicadores();
 
 actualizarPorScroll();
+
+/* Historia de portada */
+const controlHistoria = document.querySelector(".historia-control");
+if (controlHistoria) {
+    const textoHistoria = document.getElementById("historia-ampliada");
+    controlHistoria.addEventListener("click", () => {
+        const abierto = controlHistoria.getAttribute("aria-expanded") === "true";
+        controlHistoria.setAttribute("aria-expanded", String(!abierto));
+        textoHistoria.hidden = abierto;
+        controlHistoria.textContent = abierto ? "Leer más" : "Leer menos";
+    });
+}
