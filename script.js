@@ -116,11 +116,15 @@ function enviarMensaje(evento) {
     const datos = new FormData(evento.currentTarget);
     const telefono = "573115274785";
     const mensaje = [
-        "Consulta sobre el catálogo de artes",
-        "Nombre: " + datos.get("nombre"),
-        "Teléfono: " + datos.get("telefono"),
+        "🎨 *Consulta del catálogo de artes*",
         "",
-        String(datos.get("mensaje") || "")
+        "👤 *Nombre:* " + String(datos.get("nombre") || "").trim(),
+        "📱 *Teléfono:* " + String(datos.get("telefono") || "").trim(),
+        "",
+        "💬 *Mensaje*",
+        String(datos.get("mensaje") || "").trim(),
+        "",
+        "🌷 Gracias por tu atención."
     ].join("\n");
     const estado = document.getElementById("estado-contacto");
     if (estado) estado.textContent = "Revisa el mensaje en WhatsApp y pulsa Enviar para compartirlo.";
