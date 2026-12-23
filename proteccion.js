@@ -1,4 +1,4 @@
-/* Limitaciones para evitar copia y guardado casual de las obras */
+/* Limitaciones para evitar copia, guardado y capturas casuales */
 (function () {
 
     function enCampoEditable(elemento) {
@@ -14,17 +14,63 @@
         return false;
     }
 
+    function esImagenProtegida(imagen) {
+        return imagen &&
+            !imagen.classList.contains("logo-img") &&
+            !imagen.closest(".logo-container, .instagram-enlace");
+    }
+
+    function crearMarca() {
+        const marca = document.createElement("span");
+        marca.className = "marca-captura";
+        marca.setAttribute("aria-hidden", "true");
+        marca.innerHTML = Array.from({ length: 7 }, () => "<span>Alicia Vera · No copiar</span>").join("");
+        return marca;
+    }
+
     function protegerImagenes() {
         document.querySelectorAll("img").forEach((imagen) => {
             imagen.setAttribute("draggable", "false");
             imagen.setAttribute("oncontextmenu", "return false");
+
+            if (!esImagenProtegida(imagen)) {
+                return;
+            }
+
+            let marco = imagen.parentElement;
+            if (!marco || !marco.classList.contains("marco-protegido")) {
+                marco = document.createElement("span");
+                marco.className = "marco-protegido";
+                imagen.replaceWith(marco);
+                marco.appendChild(imagen);
+            }
+
+            if (!marco.querySelector(".marca-captura")) {
+                marco.appendChild(crearMarca());
+            }
         });
+    }
+
+    function taparPagina(tapar) {
+        document.body.classList.toggle("pagina-oculta", tapar);
+    }
+
+    function limpiarPortapapeles() {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText("").catch(() => {});
+        }
+    }
+
+    function esTeclaCaptura(evento) {
+        return evento.key === "PrintScreen" ||
+            evento.code === "PrintScreen" ||
+            evento.keyCode === 44;
     }
 
     document.addEventListener("contextmenu", bloquear, true);
 
     document.addEventListener("dragstart", (evento) => {
-        if (evento.target && evento.target.closest && evento.target.closest("img, a, picture")) {
+        if (evento.target && evento.target.closest && evento.target.closest("img, a, picture, .marco-protegido")) {
             bloquear(evento);
         }
     }, true);
@@ -53,12 +99,13 @@
         const control = evento.ctrlKey || evento.metaKey;
         const campo = enCampoEditable(evento.target);
 
-        if (tecla === "F12" || evento.keyCode === 123) {
+        if (esTeclaCaptura(evento) || tecla === "F12" || evento.keyCode === 123) {
             bloquear(evento);
+            limpiarPortapapeles();
             return;
         }
 
-        if (control && evento.shiftKey && ["I", "J", "C", "K", "E", "M"].includes(teclaMayus)) {
+        if (control && evento.shiftKey && ["I", "J", "C", "K", "E", "M", "S"].includes(teclaMayus)) {
             bloquear(evento);
             return;
         }
@@ -72,6 +119,25 @@
             bloquear(evento);
         }
     }, true);
+
+    document.addEventListener("keyup", (evento) => {
+        if (esTeclaCaptura(evento)) {
+            bloquear(evento);
+            limpiarPortapapeles();
+        }
+    }, true);
+
+    document.addEventListener("visibilitychange", () => {
+        taparPagina(document.hidden);
+    });
+
+    window.addEventListener("blur", () => {
+        taparPagina(true);
+    });
+
+    window.addEventListener("focus", () => {
+        taparPagina(false);
+    });
 
     if (document.readyState === "loading") {
         document.addEventListener("DOMContentLoaded", protegerImagenes);

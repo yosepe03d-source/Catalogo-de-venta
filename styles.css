@@ -69,6 +69,87 @@ select{
     }
 }
 
+.marco-protegido{
+    position: relative;
+    display: block;
+    overflow: hidden;
+    max-width: 100%;
+}
+
+.portada .marco-protegido{
+    width: auto;
+    max-width: 100%;
+}
+
+.portada .marco-protegido img{
+    width: auto;
+    max-width: 100%;
+}
+
+.categoria-imagen .marco-protegido,
+.abrir-imagen-obra .marco-protegido,
+.visor-contenido .marco-protegido{
+    width: 100%;
+}
+
+.categoria-imagen .marco-protegido,
+.categoria-imagen .marco-protegido img{
+    height: 100%;
+}
+
+.marca-captura{
+    position: absolute;
+    inset: -35%;
+    z-index: 3;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-around;
+    pointer-events: none;
+    transform: rotate(-24deg);
+    color: rgba(255, 255, 255, 0.55);
+    font-family: 'Poppins', sans-serif;
+    font-size: clamp(13px, 2.2vw, 20px);
+    font-weight: 700;
+    letter-spacing: 0.4px;
+    text-align: center;
+    text-shadow: 0 1px 3px rgba(20, 30, 30, 0.55);
+}
+
+.marca-captura span{
+    display: block;
+    white-space: nowrap;
+}
+
+body.pagina-oculta .marco-protegido img{
+    filter: blur(22px);
+}
+
+body.pagina-oculta::after{
+    content: "Contenido protegido";
+    position: fixed;
+    inset: 0;
+    z-index: 80;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(244, 239, 230, 0.92);
+    color: #2f4f57;
+    font-family: 'Poppins', sans-serif;
+    font-size: 22px;
+    font-weight: 600;
+}
+
+@media(max-width:760px){
+    .portada .marco-protegido,
+    .portada .marco-protegido img{
+        width: 100%;
+    }
+
+    .marca-captura{
+        font-size: 13px;
+    }
+}
+
 button,
 input,
 textarea,
