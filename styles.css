@@ -2054,3 +2054,24 @@ form input, form textarea{
         max-height: none;
     }
 }
+
+/* Tonos suaves para botones e historia */
+:root{
+    --color-boton: #c1ebf3;
+    --color-boton-hover: #a9dfe9;
+    --boton-claro: #c1ebf3;
+    --boton-borde: #98d2de;
+    --texto-boton: #254b55;
+    --historia-verde: #dcebb8;
+    --historia-verde-hover: #cde0a5;
+}
+
+.historia-control{
+    background-color: var(--historia-verde);
+    color: #354b2b;
+}
+
+.historia-control:hover, .historia-control:focus-visible{
+    background-color: var(--historia-verde-hover);
+    color: #354b2b;
+}
