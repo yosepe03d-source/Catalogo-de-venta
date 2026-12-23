@@ -1722,3 +1722,18 @@ a.categoria-imagen:focus-visible{
 a.categoria-imagen:hover img{
     filter: brightness(1.06);
 }
+
+.historia-resumen{
+    max-width: 60ch;
+    margin: 0 auto;
+}
+
+.historia summary{
+    display: inline-flex;
+    cursor: pointer;
+}
+
+.historia[open] p{
+    max-width: 62ch;
+    line-height: 1.7;
+}
