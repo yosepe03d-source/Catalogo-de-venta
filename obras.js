@@ -39,7 +39,14 @@
     nombre.insertAdjacentElement("afterend", boton);
     tarjeta.classList.add("con-visor");
 
-    boton.addEventListener("click", () => {
+    const botonImagen = document.createElement("button");
+    botonImagen.type = "button";
+    botonImagen.className = "abrir-imagen-obra";
+    botonImagen.setAttribute("aria-label", "Ver imagen y ficha: " + nombre.textContent.trim());
+    imagen.replaceWith(botonImagen);
+    botonImagen.appendChild(imagen);
+
+    function abrirObra() {
       titulo.textContent = nombre.textContent.trim();
       foto.alt = titulo.textContent;
       foto.src = imagen.getAttribute("src").replace("img/cuadradas/", "img A/");
@@ -53,6 +60,9 @@
         detalle.appendChild(copia);
       }
       visor.showModal();
-    });
+    }
+
+    boton.addEventListener("click", abrirObra);
+    botonImagen.addEventListener("click", abrirObra);
   });
 })();
