@@ -1801,3 +1801,12 @@ a.categoria-imagen:hover img{
     outline: 2px solid var(--color-boton);
     outline-offset: 3px;
 }
+
+.historia-ampliada{
+    display: block;
+    margin: 10px auto 0;
+}
+
+.historia-ampliada[hidden], .historia-control[hidden]{
+    display: none;
+}
