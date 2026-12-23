@@ -1,73 +1,71 @@
-/* Categorias al desplazarse */
+/* Catalogo de categorias */
 const zonaCatalogo = document.getElementById("categorias");
 const categorias = [...document.querySelectorAll(".diapositiva")];
 const puntos = document.getElementById("puntos");
 
 if (zonaCatalogo && categorias.length && puntos) {
-    const controles = zonaCatalogo.querySelector(".controles");
-    zonaCatalogo.querySelector(".catalogo-fijo").prepend(controles);
-    const botones = [];
     let actual = 0;
-    let pendiente = false;
+    let tiempoSalida;
+    const botones = [];
 
-    function irACategoria(indice) {
+    function mostrarCategoria(indice) {
         const destino = (indice + categorias.length) % categorias.length;
-        const reducir = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-        categorias[destino].scrollIntoView({ behavior: reducir ? "auto" : "smooth", block: "start" });
-    }
-
-    function marcarCategoria(indice) {
-        actual = indice;
+        if (destino !== actual) {
+            window.clearTimeout(tiempoSalida);
+            const anterior = categorias[actual];
+            const direccion = indice > actual ? 1 : -1;
+            zonaCatalogo.style.setProperty("--entrada-x", (direccion * 36) + "px");
+            zonaCatalogo.style.setProperty("--salida-x", (-direccion * 36) + "px");
+            categorias.forEach((categoria) => {
+                categoria.classList.remove("activa", "saliendo", "en-vista");
+                categoria.inert = true;
+            });
+            anterior.classList.add("saliendo");
+            categorias[destino].classList.add("activa");
+            categorias[destino].inert = false;
+            actual = destino;
+            tiempoSalida = window.setTimeout(() => anterior.classList.remove("saliendo"), 360);
+        }
         botones.forEach((boton, posicion) => {
-            boton.classList.toggle("activo", posicion === indice);
-            boton.setAttribute("aria-pressed", String(posicion === indice));
+            boton.classList.toggle("activo", posicion === actual);
+            boton.setAttribute("aria-pressed", String(posicion === actual));
         });
     }
 
     categorias.forEach((categoria, indice) => {
-        categoria.classList.remove("activa", "saliendo");
+        categoria.inert = indice !== 0;
         const boton = document.createElement("button");
         boton.type = "button";
         boton.className = "punto";
         boton.setAttribute("aria-label", "Ir a " + categoria.dataset.slide);
-        boton.addEventListener("click", () => irACategoria(indice));
+        boton.addEventListener("click", () => mostrarCategoria(indice));
         puntos.appendChild(boton);
         botones.push(boton);
     });
-    marcarCategoria(0);
-    document.getElementById("btn-siguiente").addEventListener("click", () => irACategoria(actual + 1));
-    document.getElementById("btn-anterior").addEventListener("click", () => irACategoria(actual - 1));
+    mostrarCategoria(0);
+    document.getElementById("btn-siguiente").addEventListener("click", () => mostrarCategoria(actual + 1));
+    document.getElementById("btn-anterior").addEventListener("click", () => mostrarCategoria(actual - 1));
+    zonaCatalogo.addEventListener("keydown", (evento) => {
+        if (evento.key === "ArrowRight" || evento.key === "ArrowLeft") {
+            evento.preventDefault();
+            mostrarCategoria(actual + (evento.key === "ArrowRight" ? 1 : -1));
+        }
+    });
 
-    if ("IntersectionObserver" in window &&
-        !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-        const observador = new IntersectionObserver((entradas, observer) => {
-            entradas.forEach((entrada) => {
-                if (entrada.isIntersecting) {
-                    entrada.target.classList.add("en-vista");
-                    observer.unobserve(entrada.target);
-                }
-            });
-        }, { threshold: 0.08 });
-        zonaCatalogo.classList.add("con-animacion");
-        categorias.forEach((categoria) => observador.observe(categoria));
-    }
-
-    function actualizarPosicion() {
-        const referencia = document.querySelector("header").offsetHeight + 24;
-        let indice = 0;
-        categorias.forEach((categoria, posicion) => {
-            if (categoria.getBoundingClientRect().top <= referencia + 80) indice = posicion;
-        });
-        marcarCategoria(indice);
-        pendiente = false;
-    }
-    window.addEventListener("scroll", () => {
-        if (!pendiente) {
-            pendiente = true;
-            window.requestAnimationFrame(actualizarPosicion);
+    let inicioX = 0;
+    let inicioY = 0;
+    const escenario = document.getElementById("escenario");
+    escenario.addEventListener("touchstart", (evento) => {
+        inicioX = evento.changedTouches[0].clientX;
+        inicioY = evento.changedTouches[0].clientY;
+    }, { passive: true });
+    escenario.addEventListener("touchend", (evento) => {
+        const dx = evento.changedTouches[0].clientX - inicioX;
+        const dy = evento.changedTouches[0].clientY - inicioY;
+        if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy)) {
+            mostrarCategoria(actual + (dx < 0 ? 1 : -1));
         }
     }, { passive: true });
-    actualizarPosicion();
 }
 
 /* ENVIAR MENSAJE */

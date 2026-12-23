@@ -2292,3 +2292,56 @@ header{
         transition: none;
     }
 }
+
+/* Una categoria a la vez */
+.escenario{
+    display: block;
+    position: relative;
+    overflow: hidden;
+}
+
+.diapositiva, .diapositiva.saliendo, .diapositiva.activa{
+    display: none;
+    position: static;
+    padding: 0 5%;
+    opacity: 1;
+    visibility: visible;
+    transform: none;
+    animation: none;
+    transition: none;
+}
+
+.diapositiva.activa{
+    display: flex;
+    animation: entrar-categoria 340ms ease both;
+}
+
+.diapositiva.saliendo{
+    display: flex;
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    animation: salir-categoria 340ms ease both;
+    z-index: 1;
+}
+
+.controles{
+    margin: 16px auto 0;
+}
+
+.categoria-imagen:focus-visible, .categoria-texto a:focus-visible,
+.controles button:focus-visible{
+    outline: 3px solid #326781;
+    outline-offset: 4px;
+}
+
+@media(max-width:760px){
+    .diapositiva, .diapositiva.saliendo, .diapositiva.activa{
+        padding: 0 12px;
+    }
+}
+
+@media(prefers-reduced-motion: reduce){
+    .diapositiva.activa{ animation: none; }
+    .diapositiva.saliendo{ display: none; animation: none; }
+}
