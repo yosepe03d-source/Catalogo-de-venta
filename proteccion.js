@@ -20,14 +20,6 @@
             !imagen.closest(".logo-container, .instagram-enlace");
     }
 
-    function crearMarca() {
-        const marca = document.createElement("span");
-        marca.className = "marca-captura";
-        marca.setAttribute("aria-hidden", "true");
-        marca.innerHTML = Array.from({ length: 7 }, () => "<span>Alicia Vera · No copiar</span>").join("");
-        return marca;
-    }
-
     function protegerImagenes() {
         document.querySelectorAll("img").forEach((imagen) => {
             imagen.setAttribute("draggable", "false");
@@ -45,9 +37,9 @@
                 marco.appendChild(imagen);
             }
 
-            if (!marco.querySelector(".marca-captura")) {
-                marco.appendChild(crearMarca());
-            }
+            marco.querySelectorAll(".marca-captura").forEach((marca) => {
+                marca.remove();
+            });
         });
     }
 
