@@ -1814,7 +1814,7 @@ a.categoria-imagen:hover img{
 /* Tarjetas compactas */
 .obra.con-visor{
     display: grid;
-    grid-template-columns: minmax(96px, 34%) minmax(0, 1fr);
+    grid-template-columns: minmax(110px, 44%) minmax(0, 1fr);
     grid-template-rows: auto auto;
     align-content: center;
     align-items: start;
@@ -1882,7 +1882,7 @@ a.categoria-imagen:hover img{
 
 @media(max-width:380px){
     .obra.con-visor{
-        grid-template-columns: minmax(80px, 32%) minmax(0, 1fr);
+        grid-template-columns: minmax(96px, 42%) minmax(0, 1fr);
         padding: 10px;
         gap: 6px 10px;
     }
@@ -1978,4 +1978,79 @@ nav a:hover, nav a:focus-visible{
 form input, form textarea{
     background-color: #f8fcfa;
     border-color: var(--color-borde);
+}
+
+/* Botones celestes y obras con imagen superior */
+:root{
+    --color-boton: #77e3ff;
+    --color-boton-hover: #55cee9;
+    --boton-claro: #77e3ff;
+    --boton-borde: #48bfdc;
+    --texto-boton: #173f4b;
+}
+
+.btn, nav a, .btn-control, .cerrar-visor, .historia-control{
+    background-color: var(--color-boton);
+    color: var(--texto-boton);
+    border-color: var(--boton-borde);
+}
+
+.btn:hover, nav a:hover, nav a:focus-visible, .btn-control:hover,
+.cerrar-visor:hover, .historia-control:hover{
+    background-color: var(--color-boton-hover);
+    color: var(--texto-boton);
+}
+
+.historia-control{
+    border-radius: 6px;
+    padding: 1px 5px;
+}
+
+.punto.activo{
+    background-color: var(--boton-borde);
+}
+
+.obra.con-visor{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 12px;
+    padding: 16px;
+    text-align: center;
+}
+
+.obra.con-visor .abrir-imagen-obra{
+    width: 100%;
+    border-radius: 14px;
+}
+
+.obra.con-visor .abrir-imagen-obra img{
+    width: 100%;
+    height: auto;
+    max-height: 440px;
+    aspect-ratio: auto;
+    object-fit: contain;
+}
+
+.obra.con-visor h3{
+    margin: 0;
+    text-align: center;
+    font-size: clamp(20px, 2vw, 28px);
+}
+
+.obra.con-visor .ver-obra{
+    margin: 0;
+    align-self: center;
+}
+
+@media(max-width:760px){
+    .obra.con-visor{
+        padding: 12px;
+        gap: 10px;
+    }
+
+    .obra.con-visor .abrir-imagen-obra img{
+        max-height: none;
+    }
 }
