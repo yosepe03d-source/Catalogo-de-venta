@@ -30,9 +30,7 @@
     <p class="contacto-obra-nombre"></p>
     <p class="contacto-obra-estado" role="status"></p>
     <div class="contacto-obra-acciones">
-      <button type="button" class="btn compartir-obra" hidden>Compartir imagen y mensaje</button>
       <a class="btn whatsapp-obra">Abrir WhatsApp</a>
-      <a class="descargar-obra" download>Guardar imagen para adjuntarla</a>
     </div>`;
   document.body.appendChild(contacto);
 
@@ -42,11 +40,7 @@
   const fotoContacto = contacto.querySelector(".contacto-obra-foto");
   const nombreContacto = contacto.querySelector(".contacto-obra-nombre");
   const estado = contacto.querySelector(".contacto-obra-estado");
-  const compartir = contacto.querySelector(".compartir-obra");
   const whatsapp = contacto.querySelector(".whatsapp-obra");
-  const descargar = contacto.querySelector(".descargar-obra");
-  let seleccion = null;
-  let archivo = null;
   let mensajeActual = "";
 
   [visor, contacto].forEach((dialogo) => {
@@ -56,14 +50,11 @@
     });
   });
 
-  async function abrirContacto(datos) {
-    seleccion = datos;
-    archivo = null;
-    compartir.hidden = true;
+  function abrirContacto(datos) {
     fotoContacto.src = datos.imagen;
     fotoContacto.alt = datos.nombre;
     nombreContacto.textContent = categoria + " · " + datos.nombre;
-    mensajeActual = [
+    const mensaje = [
       "🎨 *Consulta sobre una obra*",
       "",
       "📂 *Categoría:* " + categoria,
@@ -75,41 +66,14 @@
     const urlImagen = new URL(datos.imagen, document.baseURI);
     const enlacePublico = /^https?:$/.test(urlImagen.protocol) &&
       !["localhost", "127.0.0.1"].includes(urlImagen.hostname);
-    const textoDirecto = mensajeActual + (enlacePublico
+    const texto = mensaje + (enlacePublico
       ? String.fromCharCode(10, 10) + "🖼️ Imagen: " + urlImagen.href : "");
-    whatsapp.href = "https://wa.me/" + telefono + "?text=" + encodeURIComponent(textoDirecto);
-    descargar.href = urlImagen.href;
-    descargar.download = datos.nombre + ".jpg";
-    estado.textContent = "WhatsApp abrirá el chat de Alicia. Si deseas adjuntar el archivo, también puedes guardarlo y añadirlo al chat.";
+    whatsapp.href = "https://wa.me/" + telefono + "?text=" + encodeURIComponent(texto);
+    estado.textContent = enlacePublico
+      ? "WhatsApp abrirá el chat de Alicia con los datos y el enlace de la imagen."
+      : "WhatsApp abrirá el chat de Alicia con los datos de la obra.";
     contacto.showModal();
-
-    if (!navigator.share || !navigator.canShare) return;
-    try {
-      const respuesta = await fetch(urlImagen.href);
-      if (!respuesta.ok) return;
-      const blob = await respuesta.blob();
-      if (seleccion !== datos) return;
-      const candidato = new File([blob], "obra.jpg", { type: blob.type || "image/jpeg" });
-      if (navigator.canShare({ files: [candidato] })) {
-        archivo = candidato;
-        compartir.hidden = false;
-        estado.textContent = "Para adjuntar la imagen, pulsa Compartir y elige WhatsApp y el chat de Alicia (+57 311 527 4785).";
-      }
-    } catch {
-      // El enlace directo sigue disponible si no se puede preparar el archivo.
-    }
   }
-
-  compartir.addEventListener("click", async () => {
-    if (!archivo) return;
-    try {
-      await navigator.share({ files: [archivo], text: mensajeActual });
-    } catch (error) {
-      if (error.name !== "AbortError") {
-        estado.textContent = "No se pudo compartir el archivo. Usa Abrir WhatsApp y adjunta la imagen desde el chat.";
-      }
-    }
-  });
 
   visor.querySelector(".contactar-visor").addEventListener("click", () => {
     if (seleccionVisor) abrirContacto(seleccionVisor);
