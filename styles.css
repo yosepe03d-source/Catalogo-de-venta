@@ -2102,3 +2102,45 @@ form input, form textarea{
     color: inherit;
     border: 0;
 }
+
+/* Superficies suaves y texto de alto contraste */
+:root{
+    --color-fondo: #f6f3ed;
+    --color-hero: #e5eee7;
+    --color-header: #dcebf0;
+    --color-panel: #f8f4f1;
+    --color-texto: #405558;
+    --color-titulo: #293f42;
+    --color-borde: #cbd9d3;
+    --verde-pastel: #e0ece3;
+    --azul-pastel: #e0ebf1;
+    --fucsia-pastel: #f0e3e9;
+}
+
+header{
+    background-color: rgba(220, 235, 240, .97);
+}
+
+.categoria-panel, .contacto-panel, .visor-obra{
+    background-color: #f7f3ef;
+    border-color: var(--color-borde);
+}
+
+.contacto{
+    background-color: #e8eee7;
+}
+
+.obra{
+    box-shadow: 0 6px 18px rgba(41, 63, 66, .07);
+}
+
+form input, form textarea{
+    background-color: #faf8f4;
+    color: var(--color-titulo);
+    border-color: var(--color-borde);
+}
+
+.historia-control, .historia-control:hover, .historia-control:focus-visible{
+    color: #294b50;
+    background: transparent;
+}
