@@ -2414,3 +2414,9 @@ header{
     text-align: center;
     align-self: center;
 }
+
+/* Visor con el fondo de las categorias */
+.visor-obra{
+    background-color: var(--fondo-categoria, #deedf8);
+    border-color: var(--borde-categoria, #bfd9e9);
+}
