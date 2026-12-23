@@ -2396,3 +2396,21 @@ header{
         margin-top: 8px;
     }
 }
+
+/* Obras y categorias con el mismo fondo */
+:root{
+    --fondo-categoria: #deedf8;
+    --borde-categoria: #bfd9e9;
+}
+
+.categoria-panel, .obra:nth-child(n){
+    background-color: var(--fondo-categoria);
+    border-color: var(--borde-categoria);
+}
+
+/* Titulos de obras centrados */
+.obra h3, .obra.con-visor h3{
+    width: 100%;
+    text-align: center;
+    align-self: center;
+}
