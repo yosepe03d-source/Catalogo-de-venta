@@ -2251,3 +2251,44 @@ header{
     .diapositiva.activa{ animation: none; }
     .diapositiva.saliendo{ display: none; animation: none; }
 }
+
+/* Categorias visibles al bajar */
+.escenario{
+    display: grid;
+    gap: 20px;
+    overflow: visible;
+}
+
+.diapositiva, .diapositiva.saliendo, .diapositiva.activa{
+    position: static;
+    display: flex;
+    opacity: 1;
+    visibility: visible;
+    transform: none;
+    animation: none;
+    pointer-events: auto;
+    scroll-margin-top: calc(var(--alto-header) + 12px);
+}
+
+.con-animacion .diapositiva{
+    opacity: 0;
+    transform: translateY(26px);
+    transition: opacity 550ms ease, transform 550ms ease;
+}
+
+.con-animacion .diapositiva.en-vista{
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.controles{
+    margin: 0 auto 18px;
+}
+
+@media(prefers-reduced-motion: reduce){
+    .con-animacion .diapositiva{
+        opacity: 1;
+        transform: none;
+        transition: none;
+    }
+}
