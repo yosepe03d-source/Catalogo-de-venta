@@ -15,7 +15,7 @@
     '<div class="visor-detalle">',
     '<h2 id="titulo-visor-obra"></h2>',
     '<div class="visor-ficha"></div>',
-    '<a class="btn contactar-visor">Abrir WhatsApp</a>',
+    '<a class="btn contactar-visor">Contactar por esta obra</a>',
     '</div></div>'
   ].join("");
   document.body.appendChild(visor);

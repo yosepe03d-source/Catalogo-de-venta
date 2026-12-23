@@ -2596,3 +2596,10 @@ header{
     margin-top: 12px;
     font-size: .9rem;
 }
+
+/* Contacto centrado en la ficha */
+.visor-detalle .contactar-visor{
+    display: flex;
+    width: fit-content;
+    margin: 20px auto 0;
+}
