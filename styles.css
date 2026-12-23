@@ -2075,3 +2075,30 @@ form input, form textarea{
     background-color: var(--historia-verde-hover);
     color: #354b2b;
 }
+
+/* Celeste elegido para los botones */
+:root{
+    --color-boton: #90D5FF;
+    --color-boton-hover: #78c8f7;
+    --boton-claro: #90D5FF;
+    --boton-borde: #69b9e8;
+    --texto-boton: #254b55;
+}
+
+.btn, nav a, .btn-control, .cerrar-visor{
+    background-color: var(--color-boton);
+    color: var(--texto-boton);
+    border-color: var(--boton-borde);
+}
+
+.btn:hover, nav a:hover, nav a:focus-visible, .btn-control:hover,
+.cerrar-visor:hover{
+    background-color: var(--color-boton-hover);
+    color: var(--texto-boton);
+}
+
+.historia-control, .historia-control:hover, .historia-control:focus-visible{
+    background: transparent;
+    color: inherit;
+    border: 0;
+}
