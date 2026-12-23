@@ -1737,3 +1737,41 @@ a.categoria-imagen:hover img{
     max-width: 62ch;
     line-height: 1.7;
 }
+
+.historia-resumen{
+    color: var(--color-titulo);
+    font-size: clamp(15px, 1.7vw, 18px);
+    line-height: 1.6;
+    max-width: 65ch;
+    margin: 0 auto;
+}
+
+.historia{
+    display: inline;
+    margin: 0;
+}
+
+.historia summary{
+    display: inline;
+    min-height: 0;
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    color: var(--color-titulo);
+    font: inherit;
+    letter-spacing: normal;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    cursor: pointer;
+}
+
+.historia summary:focus-visible{
+    outline: 2px solid var(--color-boton);
+    outline-offset: 3px;
+}
+
+.historia-ampliada{
+    display: block;
+    margin: 10px auto 0;
+}
