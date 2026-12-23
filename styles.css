@@ -2160,3 +2160,61 @@ form input, form textarea{
 .contacto{
     background-color: #d6e5d9;
 }
+
+/* Encabezado azul pastel */
+header{
+    background-color: rgba(187, 222, 245, .97);
+}
+
+/* Catalogo sin espacio de desplazamiento vacio */
+.catalogo-zona{
+    height: auto;
+    padding: 24px 0;
+    scroll-margin-top: 0;
+}
+
+.catalogo-fijo{
+    position: relative;
+    top: auto;
+    height: auto;
+    opacity: 1;
+    overflow: visible;
+    transition: none;
+}
+
+.escenario{
+    height: auto;
+    overflow: visible;
+}
+
+.diapositiva, .diapositiva.saliendo{
+    position: static;
+    display: none;
+    padding: 0 5%;
+    opacity: 1;
+    visibility: visible;
+    transform: none;
+    transition: none;
+    pointer-events: auto;
+}
+
+.diapositiva.activa{
+    display: flex;
+}
+
+.controles{
+    position: static;
+    transform: none;
+    justify-content: center;
+    margin: 16px auto 0;
+}
+
+@media(max-width:760px){
+    .catalogo-zona{
+        padding: 16px 0;
+    }
+
+    .diapositiva, .diapositiva.saliendo{
+        padding: 0 12px;
+    }
+}
