@@ -2150,3 +2150,13 @@ form input, form textarea{
     background-color: #deedf8;
     border-color: #bfd9e9;
 }
+
+/* Verde pastel mas profundo */
+:root{
+    --verde-pastel: #c6dacb;
+    --color-hero: #d3e2d6;
+}
+
+.contacto{
+    background-color: #d6e5d9;
+}
