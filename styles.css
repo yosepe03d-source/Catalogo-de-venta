@@ -2464,3 +2464,9 @@ header{
     padding: 24px 0 0;
     background: transparent;
 }
+
+/* Separacion del boton de regreso */
+.pagina-categoria .retorno-inicio{
+    margin-top: 40px;
+    padding: 0;
+}
