@@ -2454,3 +2454,13 @@ header{
     outline-offset: 3px;
     border-radius: 50%;
 }
+
+/* Regreso dentro de la zona de obras */
+.pagina-categoria{
+    min-height: 0;
+}
+
+.pagina-categoria .retorno-inicio{
+    padding: 24px 0 0;
+    background: transparent;
+}
