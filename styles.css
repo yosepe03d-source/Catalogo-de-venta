@@ -44,6 +44,29 @@ body{
 img{
     max-width: 100%;
     display: block;
+    -webkit-user-drag: none;
+    user-select: none;
+    -webkit-touch-callout: none;
+}
+
+body{
+    -webkit-user-select: none;
+    user-select: none;
+    -webkit-touch-callout: none;
+}
+
+input,
+textarea,
+select{
+    -webkit-user-select: text;
+    user-select: text;
+    -webkit-touch-callout: default;
+}
+
+@media print{
+    body{
+        display: none !important;
+    }
 }
 
 button,
