@@ -1887,3 +1887,95 @@ a.categoria-imagen:hover img{
         gap: 6px 10px;
     }
 }
+
+/* Colores pastel inspirados en el logo */
+:root{
+    --color-hero: #dcefe3;
+    --color-fondo: #dceff7;
+    --color-header: #c6e7f3;
+    --color-panel: #f3e5ee;
+    --color-texto: #38565b;
+    --color-titulo: #294b50;
+    --color-boton: #f2bfd8;
+    --color-boton-hover: #eaa8ca;
+    --color-borde: #b9d9d1;
+    --boton-claro: #d1eaf6;
+    --boton-borde: #8ebfcb;
+    --acento-boton: #70a888;
+    --verde-pastel: #d9efde;
+    --azul-pastel: #d7edf8;
+    --fucsia-pastel: #f6dce9;
+}
+
+header{
+    background-color: rgba(198, 231, 243, .96);
+}
+
+body, .portada{
+    background-color: var(--color-fondo);
+}
+
+.catalogo-zona, .catalogo-fijo, .pagina-categoria{
+    background-color: var(--color-hero);
+}
+
+.categoria-panel, .contacto-panel, .visor-obra{
+    background-color: var(--fucsia-pastel);
+    border-color: var(--color-borde);
+}
+
+.obra:nth-child(3n + 1){
+    background-color: var(--verde-pastel);
+}
+
+.obra:nth-child(3n + 2){
+    background-color: var(--azul-pastel);
+}
+
+.obra:nth-child(3n){
+    background-color: var(--fucsia-pastel);
+}
+
+.obra{
+    border-color: var(--color-borde);
+}
+
+.btn, .btn-control, .cerrar-visor{
+    background-color: var(--color-boton);
+    color: #512a40;
+    border-color: #d897b6;
+}
+
+.btn:hover, .btn-control:hover, .cerrar-visor:hover{
+    background-color: var(--color-boton-hover);
+    color: #462337;
+}
+
+nav a{
+    background-color: var(--boton-claro);
+    color: #244b59;
+    border-color: var(--boton-borde);
+}
+
+nav a:hover, nav a:focus-visible{
+    background-color: #bce4c9;
+    color: #294b38;
+    border-color: #88b99a;
+}
+
+.punto{
+    background-color: #afd5e6;
+}
+
+.punto.activo{
+    background-color: #d990b5;
+}
+
+.contacto{
+    background-color: var(--verde-pastel);
+}
+
+form input, form textarea{
+    background-color: #f8fcfa;
+    border-color: var(--color-borde);
+}
