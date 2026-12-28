@@ -1,5 +1,7 @@
 (() => {
   const tarjetas = [...document.querySelectorAll(".obra")];
+  const vacio = document.querySelector(".catalogo-vacio");
+  if (vacio) vacio.hidden = tarjetas.length > 0;
   if (!tarjetas.length || typeof HTMLDialogElement === "undefined" ||
       typeof HTMLDialogElement.prototype.showModal !== "function") return;
 
@@ -37,7 +39,7 @@
 
     const datos = {
       nombre: nombre.textContent.trim(),
-      imagen: new URL(imagen.getAttribute("src").replace("img/cuadradas/", "img A/"), document.baseURI).href
+      imagen: new URL(imagen.getAttribute("data-original") || imagen.getAttribute("src"), document.baseURI).href
     };
 
     const boton = document.createElement("button");

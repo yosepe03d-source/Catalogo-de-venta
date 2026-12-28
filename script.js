@@ -6,7 +6,18 @@ const puntos = document.getElementById("puntos");
 if (zonaCatalogo && categorias.length && puntos) {
     let actual = 0;
     let tiempoSalida;
+    let bloqueoScroll = false;
+    let tiempoBloqueo;
     const botones = [];
+
+    function bloquearScrollCatalogo() {
+        bloqueoScroll = true;
+        window.clearTimeout(tiempoBloqueo);
+        tiempoBloqueo = window.setTimeout(() => {
+            bloqueoScroll = false;
+            actualizarDesdeScroll();
+        }, 700);
+    }
 
     function mostrarCategoria(indice) {
         const destino = (indice + categorias.length) % categorias.length;
@@ -52,6 +63,8 @@ if (zonaCatalogo && categorias.length && puntos) {
         const destino = (indice + categorias.length) % categorias.length;
         const { inicio, distancia } = medidasCatalogo();
         const reducir = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        bloquearScrollCatalogo();
+        mostrarCategoria(destino);
         window.scrollTo({
             top: inicio + distancia * destino / Math.max(1, categorias.length - 1),
             behavior: reducir ? "auto" : "smooth"
@@ -59,6 +72,10 @@ if (zonaCatalogo && categorias.length && puntos) {
     }
 
     function actualizarDesdeScroll() {
+        if (bloqueoScroll) {
+            pendiente = false;
+            return;
+        }
         const { inicio, distancia } = medidasCatalogo();
         const progreso = Math.max(0, Math.min(1, (window.scrollY - inicio) / distancia));
         const indice = Math.round(progreso * (categorias.length - 1));
@@ -80,11 +97,14 @@ if (zonaCatalogo && categorias.length && puntos) {
         boton.type = "button";
         boton.className = "punto";
         boton.setAttribute("aria-label", "Ir a " + categoria.dataset.slide);
+        boton.addEventListener("pointerdown", bloquearScrollCatalogo);
         boton.addEventListener("click", () => irACategoria(indice));
         puntos.appendChild(boton);
         botones.push(boton);
     });
     actualizarDesdeScroll();
+    document.getElementById("btn-siguiente").addEventListener("pointerdown", bloquearScrollCatalogo);
+    document.getElementById("btn-anterior").addEventListener("pointerdown", bloquearScrollCatalogo);
     document.getElementById("btn-siguiente").addEventListener("click", () => irACategoria(actual + 1));
     document.getElementById("btn-anterior").addEventListener("click", () => irACategoria(actual - 1));
     zonaCatalogo.addEventListener("keydown", (evento) => {
