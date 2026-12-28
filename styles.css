@@ -2918,3 +2918,15 @@ header{
 .galeria-cuadros .obra.con-visor .ver-obra{
     margin-top: auto;
 }
+
+/* Las fotos de amigurumis llenan el espacio cuadrado */
+.galeria-amigurumis .obra.con-visor .abrir-imagen-obra{
+    overflow: hidden;
+    background: transparent;
+}
+
+.galeria-amigurumis .obra.con-visor .abrir-imagen-obra img{
+    object-fit: cover;
+    object-position: center;
+    background: transparent;
+}
