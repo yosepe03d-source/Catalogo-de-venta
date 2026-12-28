@@ -2837,6 +2837,20 @@ header{
 /* Varias fotos de un amigurumi */
 .visor-media{
     min-width: 0;
+    position: relative;
+}
+
+.estado-foto{
+    position: absolute;
+    top: 40%;
+    left: 0;
+    right: 0;
+    text-align: center;
+    pointer-events: none;
+}
+
+.estado-foto:empty{
+    display: none;
 }
 
 .visor-fotos{

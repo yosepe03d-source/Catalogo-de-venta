@@ -15,6 +15,7 @@
     '<div class="visor-contenido">',
     '<div class="visor-media">',
     '<img class="visor-foto" alt="">',
+    '<p class="estado-foto" role="status"></p>',
     '<div class="visor-fotos" hidden>',
     '<button type="button" class="foto-anterior" aria-label="Foto anterior">←</button>',
     '<span class="foto-contador" aria-live="polite"></span>',
@@ -28,26 +29,59 @@
   ].join("");
   document.body.appendChild(visor);
 
-  const foto = visor.querySelector(".visor-foto");
+  let foto = visor.querySelector(".visor-foto");
   const titulo = visor.querySelector("h2");
   const detalle = visor.querySelector(".visor-ficha");
   const whatsapp = visor.querySelector(".contactar-visor");
   const controlesFotos = visor.querySelector(".visor-fotos");
   const contadorFotos = visor.querySelector(".foto-contador");
+  const estadoFoto = visor.querySelector(".estado-foto");
   let fotosActuales = [];
   let fotoActual = 0;
+  let solicitudFoto = 0;
   let prepararWhatsApp = () => {};
 
   function mostrarFoto(indice) {
     if (!fotosActuales.length) return;
-    fotoActual = (indice + fotosActuales.length) % fotosActuales.length;
-    foto.src = fotosActuales[fotoActual];
+    fotoActual = (indice % fotosActuales.length + fotosActuales.length) % fotosActuales.length;
+    const direccion = fotosActuales[fotoActual];
+    const solicitud = ++solicitudFoto;
     contadorFotos.textContent = (fotoActual + 1) + " / " + fotosActuales.length;
-    prepararWhatsApp(fotosActuales[fotoActual]);
+    prepararWhatsApp(direccion);
+
+    // Cada foto se carga en un elemento nuevo para evitar mostrar la anterior.
+    const siguiente = new Image();
+    siguiente.className = "visor-foto";
+    siguiente.alt = titulo.textContent + " · Foto " + (fotoActual + 1);
+    siguiente.onload = () => {
+      if (solicitud !== solicitudFoto) return;
+      foto.replaceWith(siguiente);
+      foto = siguiente;
+      estadoFoto.textContent = "";
+    };
+    siguiente.onerror = () => {
+      if (solicitud !== solicitudFoto) return;
+      estadoFoto.textContent = "No se pudo cargar esta foto. Intenta de nuevo.";
+    };
+    estadoFoto.textContent = "Cargando foto…";
+    foto.style.visibility = "hidden";
+    siguiente.src = direccion;
   }
 
   visor.querySelector(".foto-anterior").addEventListener("click", () => mostrarFoto(fotoActual - 1));
   visor.querySelector(".foto-siguiente").addEventListener("click", () => mostrarFoto(fotoActual + 1));
+  const media = visor.querySelector(".visor-media");
+  let inicioToque = null;
+  media.addEventListener("touchstart", (evento) => {
+    inicioToque = evento.changedTouches[0].clientX;
+  }, { passive: true });
+  media.addEventListener("touchend", (evento) => {
+    if (inicioToque === null || fotosActuales.length < 2) return;
+    const distancia = evento.changedTouches[0].clientX - inicioToque;
+    inicioToque = null;
+    if (Math.abs(distancia) > 50) mostrarFoto(fotoActual + (distancia < 0 ? 1 : -1));
+  }, { passive: true });
+  media.addEventListener("touchcancel", () => { inicioToque = null; });
   visor.addEventListener("keydown", (evento) => {
     if (fotosActuales.length > 1 && ["ArrowLeft", "ArrowRight"].includes(evento.key)) {
       evento.preventDefault();
@@ -96,11 +130,6 @@
 
     function abrirObra() {
       titulo.textContent = datos.nombre;
-      foto.alt = datos.nombre;
-      foto.onerror = () => {
-        foto.onerror = null;
-        foto.src = imagen.src;
-      };
       detalle.replaceChildren();
       if (ficha) detalle.appendChild(ficha.cloneNode(true));
       fotosActuales = datos.fotos;
