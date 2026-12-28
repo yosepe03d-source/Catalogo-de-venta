@@ -2678,3 +2678,75 @@ header{
         line-height: 1.45;
     }
 }
+
+/* Todos los cuadros tejidos a la vez */
+.galeria-cuadros,
+.galeria-cuadros.obras{
+    width: min(1180px, 100%);
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+}
+
+.galeria-cuadros .obra,
+.galeria-cuadros .obra.con-visor{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 12px;
+    text-align: center;
+}
+
+.galeria-cuadros .abrir-imagen-obra,
+.galeria-cuadros .obra.con-visor .abrir-imagen-obra{
+    width: 100%;
+    grid-column: auto;
+    grid-row: auto;
+}
+
+.galeria-cuadros .obra img,
+.galeria-cuadros .abrir-imagen-obra img,
+.galeria-cuadros .obra.con-visor .abrir-imagen-obra img{
+    width: 100%;
+    height: auto;
+    max-height: none;
+    aspect-ratio: 1 / 1;
+    object-fit: cover;
+    object-position: center;
+}
+
+.galeria-cuadros .obra h3,
+.galeria-cuadros .obra.con-visor h3{
+    width: 100%;
+    margin: 10px 0 0;
+    text-align: center;
+    font-size: 16px;
+    grid-column: auto;
+    grid-row: auto;
+}
+
+.galeria-cuadros .ver-obra,
+.galeria-cuadros .obra.con-visor .ver-obra{
+    margin: 10px auto 0;
+    grid-column: auto;
+    grid-row: auto;
+}
+
+@media(max-width:760px){
+    .galeria-cuadros,
+    .galeria-cuadros.obras{
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+    }
+
+    .galeria-cuadros .obra h3,
+    .galeria-cuadros .obra.con-visor h3{
+        font-size: 14px;
+    }
+}
+
+@media(max-width:380px){
+    .galeria-cuadros,
+    .galeria-cuadros.obras{
+        grid-template-columns: 1fr;
+    }
+}
