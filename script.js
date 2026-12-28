@@ -52,11 +52,28 @@ if (zonaCatalogo && categorias.length && puntos) {
     zonaCatalogo.classList.add("con-recorrido");
     let pendiente = false;
 
-    function medidasCatalogo() {
+    let medidas;
+    function medirCatalogo() {
         const cabecera = document.querySelector("header").offsetHeight;
         const inicio = window.scrollY + zonaCatalogo.getBoundingClientRect().top - cabecera;
         const distancia = Math.max(1, zonaCatalogo.offsetHeight - fijo.offsetHeight);
-        return { inicio, distancia };
+        medidas = { inicio, distancia };
+    }
+
+    function medidasCatalogo() {
+        if (!medidas) medirCatalogo();
+        return medidas;
+    }
+
+    let medicionPendiente = false;
+    function programarMedicion() {
+        if (medicionPendiente) return;
+        medicionPendiente = true;
+        window.requestAnimationFrame(() => {
+            medirCatalogo();
+            medicionPendiente = false;
+            actualizarDesdeScroll();
+        });
     }
 
     function irACategoria(indice) {
@@ -89,7 +106,13 @@ if (zonaCatalogo && categorias.length && puntos) {
             window.requestAnimationFrame(actualizarDesdeScroll);
         }
     }, { passive: true });
-    window.addEventListener("resize", actualizarDesdeScroll);
+    window.addEventListener("resize", programarMedicion, { passive: true });
+    window.addEventListener("load", programarMedicion);
+    if ("ResizeObserver" in window) {
+        const observador = new ResizeObserver(programarMedicion);
+        [document.querySelector("header"), document.querySelector(".portada"), zonaCatalogo]
+            .filter(Boolean).forEach((elemento) => observador.observe(elemento));
+    }
 
     categorias.forEach((categoria, indice) => {
         categoria.inert = indice !== 0;

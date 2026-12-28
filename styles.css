@@ -2,7 +2,6 @@
    GOOGLE FONT
    Una sola letra para todo
 ========================= */
-@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
 
 /* =========================
    COLORES FACILES DE CAMBIAR
@@ -2833,4 +2832,43 @@ header{
     .galeria-amigurumis.obras{
         grid-template-columns: 1fr;
     }
+}
+
+/* Varias fotos de un amigurumi */
+.visor-media{
+    min-width: 0;
+}
+
+.visor-fotos{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    margin-top: 12px;
+}
+
+.visor-fotos[hidden]{
+    display: none;
+}
+
+.visor-fotos button{
+    min-width: 40px;
+    min-height: 40px;
+    border: 1px solid var(--boton-borde);
+    border-radius: 50%;
+    background: var(--color-boton);
+    color: var(--texto-boton);
+    font-size: 20px;
+    cursor: pointer;
+}
+
+.foto-contador{
+    font-size: .95rem;
+    font-weight: 600;
+}
+
+.btn-control span{
+    display: inline-block;
+    font-size: 28px;
+    line-height: 1;
 }
