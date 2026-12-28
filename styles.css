@@ -2930,3 +2930,41 @@ header{
     object-position: center;
     background: transparent;
 }
+
+/* Producto completo y centrado en un espacio cuadrado */
+.galeria-amigurumis .obra.con-visor .abrir-imagen-obra{
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    display: grid;
+    place-items: center;
+    background: #e9f3f8;
+}
+
+.galeria-amigurumis .obra.con-visor .abrir-imagen-obra::before{
+    content: "";
+    position: absolute;
+    inset: -16px;
+    z-index: -1;
+    background: var(--foto-fondo) center / cover no-repeat;
+    filter: blur(16px);
+}
+
+.galeria-amigurumis .obra.con-visor .abrir-imagen-obra img{
+    position: relative;
+    object-fit: contain;
+    object-position: center;
+}
+
+.galeria-amigurumis .obra.con-visor h3{
+    grid-row: 2;
+    align-self: center;
+    padding: 0;
+    border-radius: 0;
+    background: transparent;
+    color: var(--color-titulo);
+}
+
+.galeria-amigurumis .obra.con-visor .ver-obra{
+    grid-row: 3;
+}
