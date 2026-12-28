@@ -2886,3 +2886,56 @@ header{
     font-size: 28px;
     line-height: 1;
 }
+
+/* Fotografías completas, sin marcos añadidos por la página */
+.galeria-cuadros .obra.con-visor .abrir-imagen-obra img,
+.galeria-amigurumis .obra.con-visor .abrir-imagen-obra img,
+.obra .abrir-imagen-obra img,
+.visor-foto{
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: auto;
+    object-fit: contain;
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
+    background: transparent;
+}
+
+.obra.con-visor .abrir-imagen-obra,
+.abrir-imagen-obra{
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
+    background: transparent;
+    overflow: visible;
+}
+
+.categoria-imagen img,
+.portada img{
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
+}
+
+.categoria-imagen img{
+    object-fit: contain;
+}
+
+.categoria-imagen,
+.logo-img{
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
+}
+
+.categoria-imagen{
+    aspect-ratio: auto;
+    background: transparent;
+    overflow: visible;
+}
+
+.categoria-imagen img{
+    height: auto;
+}
