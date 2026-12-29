@@ -135,9 +135,17 @@
       titulo.textContent = datos.nombre;
       detalle.replaceChildren();
       if (ficha) detalle.appendChild(ficha.cloneNode(true));
+      const vendido = Boolean(
+        tarjeta.closest(".galeria-cuadros") &&
+        /\bvendid[oa]s?\b/i.test(ficha?.querySelector(".precio-obra")?.textContent || "")
+      );
+      whatsapp.hidden = vendido;
+      whatsapp.style.display = vendido ? "none" : "";
+      if (vendido) whatsapp.removeAttribute("href");
       fotosActuales = datos.fotos;
       controlesFotos.hidden = fotosActuales.length < 2;
       prepararWhatsApp = (direccion) => {
+        if (vendido) return;
         const mensaje = [
           "🎨 *Consulta sobre una obra*",
           "",
