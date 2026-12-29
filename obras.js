@@ -125,7 +125,7 @@
     botonImagen.type = "button";
     botonImagen.className = "abrir-imagen-obra";
     botonImagen.setAttribute("aria-label", "Ver imagen y ficha: " + datos.nombre);
-    if (tarjeta.closest(".galeria-amigurumis")) {
+    if (tarjeta.closest(".galeria-amigurumis, .galeria-artesanal")) {
       botonImagen.style.setProperty("--foto-fondo", "url(" + JSON.stringify(imagen.src) + ")");
     }
     imagen.replaceWith(botonImagen);
