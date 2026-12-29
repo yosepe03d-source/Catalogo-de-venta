@@ -193,3 +193,50 @@ if (abrirHistoria && cerrarHistoria && textoHistoria) {
         abrirHistoria.focus({ preventScroll: true });
     });
 }
+
+/* Portadas de categoría tomadas de sus propias galerías */
+async function actualizarPortadaCategoria(enlace) {
+    const portada = enlace.querySelector("img");
+    if (!portada) return;
+
+    try {
+        const pagina = new URL(enlace.getAttribute("href"), document.baseURI);
+        const respuesta = await fetch(pagina, { cache: "no-cache" });
+        if (!respuesta.ok) return;
+        const contenido = new DOMParser().parseFromString(await respuesta.text(), "text/html");
+        const fotos = [...contenido.querySelectorAll(".obra img")].map((imagen) => ({
+            pequena: new URL(imagen.getAttribute("src"), pagina).href,
+            grande: new URL(imagen.getAttribute("data-obra-grande") || imagen.getAttribute("src"), pagina).href,
+            texto: imagen.getAttribute("alt") || ""
+        }));
+        const opciones = [...new Map(fotos.map((foto) => [foto.pequena, foto])).values()];
+        if (!opciones.length) return;
+
+        const clave = "portada-anterior:" + pagina.pathname;
+        let anterior = portada.src;
+        try {
+            anterior = sessionStorage.getItem(clave) || anterior;
+        } catch {
+            // La selección funciona también si el navegador no guarda la sesión.
+        }
+        let disponibles = opciones.filter((foto) => foto.pequena !== anterior);
+        if (!disponibles.length) disponibles = opciones;
+        const elegida = disponibles[Math.floor(Math.random() * disponibles.length)];
+        const previa = new Image();
+        previa.onload = () => {
+            portada.src = elegida.pequena;
+            portada.dataset.obraGrande = elegida.grande;
+            portada.alt = elegida.texto;
+            try {
+                sessionStorage.setItem(clave, elegida.pequena);
+            } catch {
+                // Guardar la portada anterior es opcional.
+            }
+        };
+        previa.src = elegida.pequena;
+    } catch {
+        // Si la galería no está disponible, se conserva la portada actual.
+    }
+}
+
+document.querySelectorAll(".categoria-imagen[href]").forEach(actualizarPortadaCategoria);
